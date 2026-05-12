@@ -6,7 +6,7 @@
 
 ## Overview
 
-PromptLab is a single-screen React SPA for running the same prompt against two different LLMs side by side, scoring each response, and exporting the comparison session as JSON — entirely in the browser. The six phases follow strict dependency order: each phase produces a runnable application state that unblocks the next. Phases 1–2 build the shell and wired inputs for a two-panel, multi-provider layout, Phase 3 connects all three provider SDKs and fires both panels simultaneously, Phases 4–5 layer history and evaluation on top of real paired run data, and Phase 6 closes the table-stakes gaps that make the tool production-quality.
+PromptLab is a single-screen React SPA for running the same prompt against N LLMs simultaneously, scoring each response independently, and exporting the full comparison session as JSON — entirely in the browser. Phases follow strict dependency order: each phase produces a runnable application state that unblocks the next. Phases 1–2 build the scaffold and the dynamic N-panel input surface, Phase 3 wires all three provider SDKs and fires all panels simultaneously via `Promise.all`, Phases 4–5 layer session history and evaluation on real run data, and Phase 6 closes the table-stakes gaps (keyboard shortcut, clear button, temperature slider) that make the tool first-class.
 
 ---
 
@@ -14,94 +14,97 @@ PromptLab is a single-screen React SPA for running the same prompt against two d
 
 ### Phase 1 — Shell + Infrastructure
 
-**Goal:** A developer can open the app in a browser, see the two-panel dark layout, and confirm the project scaffolding — including polyfills for all three provider SDKs — is correct before any feature logic is written.
+**Goal:** A developer can open the app in a browser, see the dark-themed skeleton layout with a responsive panel grid, and confirm the project scaffolding — including polyfills for all three provider SDKs — is correct before any feature logic is written.
 
 **Dependencies:** None
 
 **Requirements:** UI-01, UI-02
 
 **Success Criteria:**
-1. The app opens in a browser and renders a dark-themed two-panel skeleton layout with no console errors.
-2. Toggling dark mode (via class on `<html>`) visibly switches the theme — it is not driven by OS preference alone.
-3. The app builds to a static Vite bundle (`vite build` passes) and is deployable to Vercel without server-side configuration.
-4. No runtime crashes occur from missing Node built-in polyfills (`node:crypto`, `node:stream`) when the dev server starts — polyfills are confirmed working for all three provider SDK packages.
+1. The app opens in a browser and renders a dark-themed layout skeleton with a CSS grid area where response panels will live; there are no console errors and no missing-module warnings.
+2. The dark theme is driven by a class on `<html>` (not OS preference alone) — changing `darkMode` from `'class'` to `'media'` in `tailwind.config.js` visibly breaks the theme, confirming the correct strategy is wired.
+3. `vite build` completes without errors and the output is a static bundle with no server-side entry points; the built files deploy to Vercel and the app loads from the CDN URL.
+4. Importing all three provider SDK packages (`@anthropic-ai/sdk`, `openai`, `@google/generative-ai`) into the app does not produce Node built-in errors at startup — `vite-plugin-node-polyfills` is configured and covering `node:crypto`, `node:stream`, and related builtins for all three packages.
 
 ---
 
 ### Phase 2 — Input Surface
 
-**Goal:** A developer can fill in every input field — system prompt, user message, a model for each panel, and API keys for each provider in use — and see all values reflected in state, with the Run button visible but not yet functional.
+**Goal:** A developer can configure the full input surface — system prompt, user message, any number of panels each with its own model selector, and API keys per provider — and see all values reflected in state, with a visible but non-functional Run button.
 
 **Dependencies:** Phase 1
 
 **Requirements:** CONF-01, CONF-02, CONF-03, CONF-05, CONF-06
 
 **Success Criteria:**
-1. User can type a system prompt in a resizable textarea and a user message in a separate resizable textarea; both update as they type and are visually shared across both panels.
-2. User can select a model independently for Panel A and Panel B from a dropdown listing all six models (Claude Sonnet 4.5, Claude Haiku 4.5, GPT-4o, GPT-4o mini, Gemini 1.5 Pro, Gemini 1.5 Flash); both selectors are independent.
-3. User can enter API keys for each provider (Anthropic, OpenAI, Google) in separate labeled fields, each displaying a "Your key lives only in this browser session" notice; values are held in React state only — no localStorage, no network call triggered.
+1. User can type a system prompt in a resizable textarea and a user message in a separate resizable textarea; both are shared inputs that sit above the panel grid and update in state as the user types.
+2. The app starts with 2 panels. User can click "Add Panel" to insert additional panels one at a time; user can click a remove control on any panel to delete it; at least 1 panel always remains (the remove control is hidden or disabled on the last panel). The panel grid auto-wraps in a responsive CSS grid as panels are added.
+3. Each panel has an independent model selector listing all 6 models across 3 providers (Claude Sonnet 4.5, Claude Haiku 4.5, GPT-4o, GPT-4o mini, Gemini 1.5 Pro, Gemini 1.5 Flash); changing the selector on one panel has no effect on any other panel.
+4. User can enter API keys for Anthropic, OpenAI, and Google in separate labeled fields; each field displays a "Your key lives only in this browser session" notice; no key value is written to localStorage, sessionStorage, or sent over the network.
 
 ---
 
 ### Phase 3 — API Integration + Response
 
-**Goal:** A developer can click Run and immediately see both panels respond — each calling its own provider simultaneously — with response text, latency, token counts, and a meaningful per-panel error message if anything goes wrong.
+**Goal:** A developer can click Run and see every active panel fire its own API call simultaneously, each independently displaying response text, latency, token counts, and a typed error message if anything goes wrong — with Run disabled until all panels settle.
 
 **Dependencies:** Phase 2
 
 **Requirements:** EXEC-01, EXEC-04, RESP-01, RESP-02, RESP-03, RESP-04
 
 **Success Criteria:**
-1. Clicking Run fires API calls to both selected models simultaneously (not sequentially); both panels begin showing loading indicators at the same time, and each panel's response appears independently as its own call completes.
-2. Each panel displays its response text, latency in milliseconds, and input/output token counts after its API call completes; the values are specific to that panel's model and provider.
-3. While either API call is in flight, the Run button is disabled; it re-enables only when both calls have settled (success or error).
-4. If an API call fails, the affected panel displays a typed error message distinguishing authentication failure, rate limit exceeded, network error, and generic API error — not a single catch-all message — leaving the other panel unaffected.
+1. Clicking Run dispatches API calls for all active panels simultaneously via `Promise.all`; all panels begin showing loading indicators at the same instant, and each panel's response renders independently as its own call completes — a fast panel does not wait for a slow one.
+2. Each panel displays its own response text, latency in milliseconds, and input/output token counts after its API call settles; the values are specific to that panel's provider and model.
+3. Run is disabled for the entire duration that any panel's API call is in flight; it re-enables only when every active panel has settled (success or error).
+4. If a panel's API call fails, that panel displays a typed error message distinguishing authentication failure, rate limit exceeded, network error, and generic API error; other panels are unaffected and display their results normally.
+5. Each completed run is stored as a `Run` record with a `panels: PanelResult[]` array — one entry per active panel — capturing model, provider, response text, latency, input tokens, output tokens, and error state; the shape is not fixed to two panels.
 
 ---
 
 ### Phase 4 — History Panel
 
-**Goal:** A developer can review every comparison run from the current session in a history panel, expanding any item to inspect the full paired inputs and both responses.
+**Goal:** A developer can review every run from the current session in a history panel, seeing which models were used and expanding any item to inspect the full inputs and all panel responses captured at the moment the run completed.
 
 **Dependencies:** Phase 3
 
 **Requirements:** HIST-01, HIST-02, HIST-03, HIST-04
 
 **Success Criteria:**
-1. After completing one or more runs, the history panel lists them in reverse-chronological order; each item shows both model names used, the timestamp, per-panel scores (if set), and a truncated user message preview.
-2. Clicking a history item expands it to show the full system prompt, user message, and both response texts captured at run time — not the current editor state.
-3. Refreshing the page clears the history panel entirely, confirming session-only behavior with no persistence to localStorage or any external store.
+1. After completing one or more runs, the history panel lists them in reverse-chronological order; the list updates immediately after each run without a page action.
+2. Each history item shows all model names used in that run (across all N panels), the run timestamp, per-panel scores (if already set), and a truncated preview of the user message.
+3. Expanding a history item reveals the full system prompt, full user message, temperature, and the complete response text for every panel — all captured at the moment Run fired, not the current editor state; editing the prompt after a run does not alter history.
+4. Refreshing the browser tab clears the history panel entirely, confirming no data was written to localStorage, sessionStorage, or any external store.
 
 ---
 
 ### Phase 5 — Evaluation + Export
 
-**Goal:** A developer can score each panel's response independently on a 1–5 scale, attach shared notes to the run pair, copy either response to clipboard, and export the full comparison session as a JSON file.
+**Goal:** A developer can score each panel's response independently, add shared run notes, copy any response to clipboard, and export the entire session as a JSON file that faithfully captures all run data including null scores.
 
 **Dependencies:** Phase 4
 
 **Requirements:** EVAL-01, EVAL-02, EXPO-01, EXPO-02
 
 **Success Criteria:**
-1. User can assign an independent numeric score (1–5) to each panel's response after a run completes; the score for each panel appears on the corresponding history card.
-2. User can add optional freeform notes to a run pair; notes persist in session state and appear in the expanded history view for that run.
-3. User can click a copy button on either panel to copy its response text to the clipboard with a single click.
-4. User can click Export to download a JSON file containing all runs in the session — each with shared inputs, both responses, latency, token counts, per-panel scores, and notes; null scores are serialized cleanly (not silently omitted).
+1. After a run completes, user can assign an independent numeric score (1–5) to each panel's response; each panel's score control is independent; the assigned score appears on the corresponding history card for that run.
+2. User can add optional freeform notes to a run; the notes are shared across all panels for that run, persist in session state, and appear in the expanded history view for that run.
+3. User can click a copy button on any panel to copy its response text to the clipboard in a single click; the button is present on every panel regardless of how many panels exist.
+4. User can click Export to download a JSON file; the file contains an array of all session runs, each with shared inputs (system prompt, user message, temperature, notes, timestamp) and a `panels` array (one object per panel with model, provider, response text, latency ms, input tokens, output tokens, score); scores that have not been set are serialized as `null`, not omitted.
 
 ---
 
 ### Phase 6 — Polish + Table Stakes
 
-**Goal:** A developer using PromptLab finds it as capable and frictionless as any first-class prompt playground — keyboard shortcut, clear button, and temperature control all present and working.
+**Goal:** A developer using PromptLab finds it as capable and frictionless as any first-class prompt playground — keyboard shortcut, clear button, and temperature control are all present and wired to real API behavior.
 
 **Dependencies:** Phase 5
 
 **Requirements:** CONF-04, EXEC-02, EXEC-03
 
 **Success Criteria:**
-1. Pressing Cmd+Enter (Mac) or Ctrl+Enter (Windows) triggers Run from anywhere in the input surface — identical behavior to clicking the Run button.
-2. Clicking the Clear button resets all input fields (system prompt, user message) and returns the UI to its initial empty state without a page reload.
-3. A temperature slider (0.0–1.0) is visible and its value is passed to both API calls on each run.
+1. Pressing Cmd+Enter (Mac) or Ctrl+Enter (Windows) while focus is anywhere in the input surface triggers Run — identical behavior to clicking the Run button, including the disabled-while-in-flight guard.
+2. Clicking the Clear button resets the system prompt, user message, and temperature fields to their initial empty/default state without a page reload; panel configuration (model selections, panel count) is preserved.
+3. A temperature slider (0.0–1.0, step 0.1) is visible in the input surface; its current value is displayed alongside the slider; the value is included in every API call on the next Run — changing temperature between runs produces observably different responses.
 
 ---
 
@@ -150,5 +153,6 @@ PromptLab is a single-screen React SPA for running the same prompt against two d
 | EXEC-03 | 6 |
 
 ---
+
 *Roadmap created: 2026-05-12*
-*Last updated: 2026-05-12 — rebuilt for multi-provider two-panel scope; CONF-06 added to Phase 2; all Phase 3 criteria updated for simultaneous dual-provider execution*
+*Last updated: 2026-05-12 — rebuilt for N-panel dynamic comparison; Run record uses panels[] array; all phase goals and success criteria updated for add/remove panel UX and Promise.all simultaneous execution*
