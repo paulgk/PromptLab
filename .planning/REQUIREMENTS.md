@@ -1,48 +1,49 @@
 # Requirements: PromptLab
 
 **Defined:** 2026-05-12
-**Core Value:** A developer can iterate on a prompt, score each result, and export the session as JSON without touching a backend or leaving the browser.
+**Core Value:** A developer can run the same prompt against two different LLMs side by side, score each response, and export the comparison session as JSON — entirely in the browser.
 
 ## v1 Requirements
 
 ### Configuration & Inputs
 
-- [ ] **CONF-01**: User can enter a system prompt in a resizable textarea
-- [ ] **CONF-02**: User can enter a user message in a resizable textarea
-- [ ] **CONF-03**: User can select a model from a dropdown (Claude Sonnet 4.5, Claude Haiku 4.5)
-- [ ] **CONF-04**: User can adjust temperature via a slider (0.0–1.0)
-- [ ] **CONF-05**: User can enter their Anthropic API key into an input field that displays a "Your key lives only in this browser session" notice; the key is stored in React state only and never persisted
+- [ ] **CONF-01**: User can enter a system prompt in a resizable textarea (shared across both panels)
+- [ ] **CONF-02**: User can enter a user message in a resizable textarea (shared across both panels)
+- [ ] **CONF-03**: User can select a model for Panel A from a dropdown spanning Anthropic (Claude Sonnet 4.5, Claude Haiku 4.5), OpenAI (GPT-4o, GPT-4o mini), and Google (Gemini 1.5 Pro, Gemini 1.5 Flash)
+- [ ] **CONF-04**: User can adjust temperature via a slider (0.0–1.0, applied to both panels)
+- [ ] **CONF-05**: User can enter API keys for each provider (Anthropic, OpenAI, Google) in separate fields; each key is stored in React state only with a "Your key lives only in this browser session" notice; only the keys for providers in use are required
+- [ ] **CONF-06**: User can select a model for Panel B independently from the same provider/model list as Panel A
 
 ### Execution
 
-- [ ] **EXEC-01**: User can click Run to trigger an Anthropic API call with the current system prompt, user message, model, and temperature
+- [ ] **EXEC-01**: User can click Run to send the current system prompt, user message, and temperature to both selected models simultaneously
 - [ ] **EXEC-02**: User can press Cmd+Enter (Mac) / Ctrl+Enter (Windows) as a keyboard shortcut for Run
 - [ ] **EXEC-03**: User can click a Clear button to reset all input fields and start fresh
-- [ ] **EXEC-04**: A loading indicator is shown while an API call is in flight; the Run button is disabled during this time
+- [ ] **EXEC-04**: Each panel shows a loading indicator independently while its API call is in flight; Run is disabled until both complete
 
 ### Response
 
-- [ ] **RESP-01**: Response text is displayed after a successful API call
-- [ ] **RESP-02**: Latency in milliseconds is displayed per run
-- [ ] **RESP-03**: Input token count and output token count are displayed per run
-- [ ] **RESP-04**: API errors are displayed with distinct, actionable messages by type: authentication failure, rate limit exceeded, network error, and generic API error
+- [ ] **RESP-01**: Each panel displays its response text after its API call completes
+- [ ] **RESP-02**: Each panel displays latency in milliseconds
+- [ ] **RESP-03**: Each panel displays input and output token counts
+- [ ] **RESP-04**: Each panel displays typed error messages if its API call fails: authentication failure, rate limit exceeded, network error, and generic API error are each distinct
 
 ### History
 
-- [ ] **HIST-01**: A history panel shows all runs from the current session in reverse-chronological order
-- [ ] **HIST-02**: Each history item shows the model, timestamp, score (if set), and a truncated preview of the user message
-- [ ] **HIST-03**: User can expand a history item to see full inputs and response
+- [ ] **HIST-01**: A history panel shows all comparison runs from the current session in reverse-chronological order
+- [ ] **HIST-02**: Each history item shows both models used, timestamp, scores (if set), and a truncated preview of the user message
+- [ ] **HIST-03**: User can expand a history item to see full inputs and both responses captured at run time
 - [ ] **HIST-04**: History is session-only — cleared when the page is refreshed
 
 ### Evaluation
 
-- [ ] **EVAL-01**: User can assign a numeric score (1–5) to any run after it completes
-- [ ] **EVAL-02**: User can add optional freeform notes to any run after it completes
+- [ ] **EVAL-01**: User can assign an independent numeric score (1–5) to each panel's response after the run completes
+- [ ] **EVAL-02**: User can add optional freeform notes per run pair (shared across both panels)
 
 ### Export
 
-- [ ] **EXPO-01**: User can copy the response text of any run to the clipboard with one click
-- [ ] **EXPO-02**: User can export the full session as a JSON file containing all runs with their inputs, outputs, latency, token counts, scores, and notes
+- [ ] **EXPO-01**: User can copy the response text from either panel to the clipboard with one click
+- [ ] **EXPO-02**: User can export the full session as a JSON file containing all comparison runs — each with shared inputs, both responses, latency, token counts, per-panel scores, and notes
 
 ### Interface
 
@@ -60,60 +61,62 @@
 
 - **REND-01**: Response text renders markdown (bold, code blocks, lists) instead of raw text
 
-### Comparison
+### Additional Providers
 
-- **COMP-01**: User can run two prompt variants side-by-side against the same model
-- **COMP-02**: User can run the same prompt against two different models simultaneously
+- **PROV-01**: Support for Groq models in the provider/model dropdown
+- **PROV-02**: Support for additional providers (Mistral, xAI, etc.)
 
 ### Prompt Library
 
-- **LIB-01**: User can save a prompt configuration (system prompt + user message + model + temperature) as a named template
+- **LIB-01**: User can save a prompt configuration (system prompt + user message + models + temperature) as a named template
 - **LIB-02**: User can load a saved template into the editor
 
 ## Out of Scope
 
 | Feature | Reason |
 |---------|--------|
-| Backend / proxy server | No backend needed; Anthropic SDK supports browser calls directly |
+| Backend / proxy server | All three provider SDKs support browser calls directly |
 | User accounts / auth | Frictionless, zero-signup is a core differentiator |
-| Multi-provider support (OpenAI, Gemini) | Would hollow out Anthropic-native value; roughly triples implementation surface |
-| API key stored in localStorage / env | Security boundary: key must be session-only per PROJECT.md |
+| Providers beyond Anthropic, OpenAI, Google | Deferred to v2; three providers covers the major LLMs |
+| API key stored in localStorage / env | Security boundary: keys must be session-only |
 | CI/CD prompt testing integration | Out of scope for a browser-based interactive tool |
-| Streaming responses | Non-streaming is simpler for v1; adds stale-closure complexity without meaningful UX gain at typical response lengths |
+| Streaming responses | Non-streaming simpler for v1; stale-closure complexity not worth it yet |
+| More than two simultaneous panels | Two panels covers the comparison use case; three+ adds layout complexity |
 
 ## Traceability
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| UI-01 | Phase 1 | Pending |
-| UI-02 | Phase 1 | Pending |
-| CONF-01 | Phase 2 | Pending |
-| CONF-02 | Phase 2 | Pending |
-| CONF-03 | Phase 2 | Pending |
-| CONF-05 | Phase 2 | Pending |
-| EXEC-01 | Phase 3 | Pending |
-| EXEC-04 | Phase 3 | Pending |
-| RESP-01 | Phase 3 | Pending |
-| RESP-02 | Phase 3 | Pending |
-| RESP-03 | Phase 3 | Pending |
-| RESP-04 | Phase 3 | Pending |
-| HIST-01 | Phase 4 | Pending |
-| HIST-02 | Phase 4 | Pending |
-| HIST-03 | Phase 4 | Pending |
-| HIST-04 | Phase 4 | Pending |
-| EVAL-01 | Phase 5 | Pending |
-| EVAL-02 | Phase 5 | Pending |
-| EXPO-01 | Phase 5 | Pending |
-| EXPO-02 | Phase 5 | Pending |
-| CONF-04 | Phase 6 | Pending |
-| EXEC-02 | Phase 6 | Pending |
-| EXEC-03 | Phase 6 | Pending |
+| CONF-01 | — | Pending |
+| CONF-02 | — | Pending |
+| CONF-03 | — | Pending |
+| CONF-04 | — | Pending |
+| CONF-05 | — | Pending |
+| CONF-06 | — | Pending |
+| EXEC-01 | — | Pending |
+| EXEC-02 | — | Pending |
+| EXEC-03 | — | Pending |
+| EXEC-04 | — | Pending |
+| RESP-01 | — | Pending |
+| RESP-02 | — | Pending |
+| RESP-03 | — | Pending |
+| RESP-04 | — | Pending |
+| HIST-01 | — | Pending |
+| HIST-02 | — | Pending |
+| HIST-03 | — | Pending |
+| HIST-04 | — | Pending |
+| EVAL-01 | — | Pending |
+| EVAL-02 | — | Pending |
+| EXPO-01 | — | Pending |
+| EXPO-02 | — | Pending |
+| UI-01 | — | Pending |
+| UI-02 | — | Pending |
 
 **Coverage:**
-- v1 requirements: 23 total
-- Mapped to phases: 23
-- Unmapped: 0
+- v1 requirements: 24 total
+- Mapped to phases: 0
+- Unmapped: 24 ⚠️ (traceability updated when roadmap is revised)
 
 ---
 *Requirements defined: 2026-05-12*
-*Last updated: 2026-05-12 after roadmap creation*
+*Last updated: 2026-05-12 after scope change — multi-provider side-by-side comparison*
