@@ -1,0 +1,11 @@
+{
+  "mode": "interactive",
+  "depth": "standard",
+  "parallelization": false,
+  "commit_docs": true,
+  "workflow": {
+    "research": true,
+    "plan_check": false,
+    "verifier": true
+  }
+}
