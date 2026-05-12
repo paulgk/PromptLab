@@ -87,36 +87,36 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CONF-01 | — | Pending |
-| CONF-02 | — | Pending |
-| CONF-03 | — | Pending |
-| CONF-04 | — | Pending |
-| CONF-05 | — | Pending |
-| CONF-06 | — | Pending |
-| EXEC-01 | — | Pending |
-| EXEC-02 | — | Pending |
-| EXEC-03 | — | Pending |
-| EXEC-04 | — | Pending |
-| RESP-01 | — | Pending |
-| RESP-02 | — | Pending |
-| RESP-03 | — | Pending |
-| RESP-04 | — | Pending |
-| HIST-01 | — | Pending |
-| HIST-02 | — | Pending |
-| HIST-03 | — | Pending |
-| HIST-04 | — | Pending |
-| EVAL-01 | — | Pending |
-| EVAL-02 | — | Pending |
-| EXPO-01 | — | Pending |
-| EXPO-02 | — | Pending |
-| UI-01 | — | Pending |
-| UI-02 | — | Pending |
+| UI-01 | 1 | Pending |
+| UI-02 | 1 | Pending |
+| CONF-01 | 2 | Pending |
+| CONF-02 | 2 | Pending |
+| CONF-03 | 2 | Pending |
+| CONF-05 | 2 | Pending |
+| CONF-06 | 2 | Pending |
+| EXEC-01 | 3 | Pending |
+| EXEC-04 | 3 | Pending |
+| RESP-01 | 3 | Pending |
+| RESP-02 | 3 | Pending |
+| RESP-03 | 3 | Pending |
+| RESP-04 | 3 | Pending |
+| HIST-01 | 4 | Pending |
+| HIST-02 | 4 | Pending |
+| HIST-03 | 4 | Pending |
+| HIST-04 | 4 | Pending |
+| EVAL-01 | 5 | Pending |
+| EVAL-02 | 5 | Pending |
+| EXPO-01 | 5 | Pending |
+| EXPO-02 | 5 | Pending |
+| CONF-04 | 6 | Pending |
+| EXEC-02 | 6 | Pending |
+| EXEC-03 | 6 | Pending |
 
 **Coverage:**
 - v1 requirements: 24 total
-- Mapped to phases: 0
-- Unmapped: 24 ⚠️ (traceability updated when roadmap is revised)
+- Mapped to phases: 24
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-05-12*
-*Last updated: 2026-05-12 after scope change — multi-provider side-by-side comparison*
+*Last updated: 2026-05-12 — traceability updated for multi-provider two-panel scope; CONF-06 mapped to Phase 2*
