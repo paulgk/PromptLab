@@ -82,6 +82,11 @@ Plans:
 3. Expanding a history item reveals the full system prompt, full user message, temperature, and the complete response text for every panel — all captured at the moment Run fired, not the current editor state; editing the prompt after a run does not alter history.
 4. Refreshing the browser tab clears the history panel entirely, confirming no data was written to localStorage, sessionStorage, or any external store.
 
+**Plans:** 1 plan
+
+Plans:
+- [ ] 04-01-PLAN.md — HistoryPanel + HistoryItem components, aside wiring in App.tsx, end-to-end human verify
+
 ---
 
 ### Phase 5 — Evaluation + Export
@@ -162,4 +167,4 @@ Plans:
 ---
 
 *Roadmap created: 2026-05-12*
-*Last updated: 2026-05-13 — Phase 3 plans created (3 plans, sequential waves 1→2→3)*
+*Last updated: 2026-05-13 — Phase 4 plan created (1 plan, single wave)*
