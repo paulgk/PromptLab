@@ -3,9 +3,47 @@ import SharedInputs from './components/SharedInputs'
 import PanelGrid from './components/PanelGrid'
 import ApiKeySection from './components/ApiKeySection'
 import RunButton from './components/RunButton'
+import { callProvider } from './lib/api'
+import type { Run } from './types'
 
 function App() {
   const [state, dispatch] = useLabState()
+
+  const requiredProviders = new Set(state.panels.map(p => p.provider))
+  const allKeysPresent = [...requiredProviders].every(p => state.apiKeys[p].trim().length > 0)
+  const canRun =
+    state.userMessage.trim().length > 0 &&
+    state.panels.length > 0 &&
+    allKeysPresent
+
+  async function handleRun() {
+    if (!canRun || state.isRunning) return
+
+    // Snapshot inputs at the moment Run was clicked — these go into the Run record
+    // so history is immutable even if the user edits prompts afterward.
+    const systemPrompt = state.systemPrompt
+    const userMessage = state.userMessage
+    const apiKeys = state.apiKeys
+    const panelsSnapshot = state.panels
+
+    dispatch({ type: 'RUN_START' })
+
+    const results = await Promise.all(
+      panelsSnapshot.map(panel => callProvider(panel, systemPrompt, userMessage, apiKeys))
+    )
+
+    const run: Run = {
+      id: crypto.randomUUID(),
+      systemPrompt,
+      userMessage,
+      temperature: 0,
+      timestamp: Date.now(),
+      panels: results,
+      notes: '',
+    }
+
+    dispatch({ type: 'RUN_COMPLETE', run })
+  }
 
   return (
     <div className="min-h-screen bg-gray-950 text-gray-100">
@@ -22,10 +60,12 @@ function App() {
             onUserMessageChange={v => dispatch({ type: 'SET_USER_MESSAGE', value: v })}
           />
 
-          <RunButton disabled />
+          <RunButton onClick={handleRun} disabled={state.isRunning || !canRun} />
 
           <PanelGrid
             panels={state.panels}
+            panelResults={state.panelResults}
+            isRunning={state.isRunning}
             onAddPanel={() => dispatch({ type: 'ADD_PANEL' })}
             onRemovePanel={id => dispatch({ type: 'REMOVE_PANEL', panelId: id })}
             onChangeModel={(id, modelId) => dispatch({ type: 'SET_PANEL_MODEL', panelId: id, modelId })}
