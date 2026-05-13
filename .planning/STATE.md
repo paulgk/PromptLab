@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-05-12)
 
 **Core value:** A developer can run the same prompt against any number of LLMs simultaneously, score each response independently, and export the full comparison session as JSON — entirely in the browser.
-**Current focus:** Phase 2 — Input Surface
+**Current focus:** Phase 3 — API Integration
 
 ## Current Phase
 
 Phase: 3 of 6 (API Integration)
-Plan: 0 of 3
-Status: Ready to start
-Last activity: 2026-05-13 - Completed 02-03-PLAN.md (App.tsx composition — Phase 2 complete)
+Plan: 1 of 3
+Status: In progress
+Last activity: 2026-05-13 - Completed 03-01-PLAN.md (callProvider API dispatcher)
 
-Progress: ██░░░░ 33% (2/6 phases complete, Phase 2 all 3/3 plans done)
+Progress: ██░░░░ 36% (2/6 phases complete, Phase 3: 1/3 plans done)
 
 ## Phase History
 
@@ -27,7 +27,7 @@ Progress: ██░░░░ 33% (2/6 phases complete, Phase 2 all 3/3 plans don
 
 - Phases completed: 2 / 6
 - Requirements delivered: 7 / 24 (UI-01, UI-02, CONF-01, CONF-02, CONF-03, CONF-05, CONF-06)
-- Plans executed: 4
+- Plans executed: 5
 
 ## Accumulated Context
 
@@ -46,6 +46,11 @@ Progress: ██░░░░ 33% (2/6 phases complete, Phase 2 all 3/3 plans don
 | class="dark" on html + @custom-variant dark | Tailwind v4 dark mode via DOM class; @custom-variant generates :where(.dark, .dark *) selectors |
 | `vite-plugin-node-polyfills@0.26.0` | 0.22.0 incompatible with Vite 6; 0.26.0 adds Vite 6/7/8 peer support; all 3 SDKs load cleanly |
 | `dangerouslyAllowBrowser: true` on Anthropic SDK client | Hard runtime error without this flag; instantiate client in a factory function, never at module scope |
+| `dangerouslyAllowBrowser: true` on OpenAI SDK client also (not just Anthropic) | Same hard requirement as Anthropic; confirmed during 03-01 implementation |
+| Client instantiation inside each call function, never at module scope | Prevents API key lock-in at import time and avoids dangerouslyAllowBrowser triggering before user enters key |
+| `callProvider` never throws — always resolves with PanelResult | Contract that Promise.all over N panels relies on; one failing panel cannot reject entire run |
+| MAX_TOKENS hardcoded at 4096 (not configurable in v1) | Generous default; configurable field deferred; aligns with open question resolution from Phase 3 |
+| Google SDK method is `ai.models.generateContent` (not `model.generateContent`) | `@google/genai` v2 unified SDK has different API shape than legacy `@google/generative-ai` |
 | One API key per provider in separate labeled fields | Anthropic, OpenAI, and Google each get their own field; only keys for providers currently in use are required |
 | Temperature slider deferred to Phase 6 | Table-stakes polish; does not block core API integration in Phase 3 |
 | gemini-2.5-pro and gemini-2.5-flash replace gemini-1.5 variants | 2.5 are current GA models; 1.5 IDs removed from codebase entirely |
@@ -69,7 +74,7 @@ Progress: ██░░░░ 33% (2/6 phases complete, Phase 2 all 3/3 plans don
 ### Open Questions
 
 1. ~~Canonical model IDs~~ RESOLVED (02-01): gemini-2.5-pro and gemini-2.5-flash confirmed; full MODEL_CONFIGS in src/constants/models.ts
-2. `max_tokens` exposure — decide at Phase 3: configurable field or hardcoded generous default (e.g. 4096) with a visible `stop_reason` indicator
+2. ~~`max_tokens` exposure~~ RESOLVED (03-01): hardcoded at 4096; configurable field deferred to Phase 6 polish
 3. CORS confirmation for all three providers — empirically true that all three allow browser-direct calls, but not formally documented for all; verify with a test call before finalizing no-backend architecture
 
 ### Todos
@@ -83,6 +88,6 @@ Progress: ██░░░░ 33% (2/6 phases complete, Phase 2 all 3/3 plans don
 ## Session Continuity
 
 Last agent: gsd-execute-plan
-Last action: Completed Phase 2 (input surface) — App.tsx composed, all 17 human-verify checks passed, Phase 2 complete
-Next action: Run /gsd:execute-phase 3 for Phase 3 API Integration
+Last action: Completed 03-01-PLAN.md — callProvider API dispatcher in src/lib/api.ts, all grep anchors passing, tsc + eslint clean
+Next action: Execute 03-02-PLAN.md (useLabState hook wiring)
 Resume file: None
