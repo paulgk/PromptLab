@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-05-12)
 ## Current Phase
 
 Phase: 4 of 6 (History Panel)
-Plan: not started
-Status: Not started
-Last activity: 2026-05-13 - Completed Phase 3 (API Integration + Response) — all 3 plans, verified 6/6 must-haves
+Plan: 1 of 1 (awaiting human verification — checkpoint Task 4)
+Status: In progress
+Last activity: 2026-05-13 - Completed 04-01 tasks 1-3; at checkpoint for human verification
 
-Progress: ███░░░ 50% (3/6 phases complete)
+Progress: ███░░░ 50% (3/6 phases complete — Phase 4 in progress)
 
 ## Phase History
 
@@ -62,6 +62,10 @@ Progress: ███░░░ 50% (3/6 phases complete)
 | isLoading derived in PanelGrid (isRunning && !result), not stored in state | Avoids intermediate state window; RUN_START clears panelResults so derivation is always accurate |
 | RUN_COMPLETE sets isRunning=false in same return as populating panelResults | No render cycle where results appear but spinner still shows |
 | runs array prepends newest first | History panel in Phase 4 expects reverse-chronological order |
+| HistoryItem reads exclusively from run.panels — never state.panelResults | Enforces HIST-03 immutability: post-run edits to prompts do not alter history entries |
+| Each HistoryItem owns its own open/closed useState | Satisfies HIST-02: multiple items can be expanded simultaneously without lifted state |
+| HistoryPanel does NOT reverse runs array | Reducer already prepends on RUN_COMPLETE; iteration order is already newest-first |
+| Score badge guard (p.score !== null) in HistoryItem | Phase 4 scores are always null; Phase 5 scoring will render automatically without code changes here |
 | ApiKeyField is a non-exported subcomponent of ApiKeySection | Prevents misuse; only ApiKeySection is the public API for key input |
 | resize-y required on textareas | @tailwindcss/forms sets resize:none by default; resize-y overrides it |
 | Input snapshot before RUN_START in handleRun | Locks Run record to values at click-time; post-click edits don't alter history |
@@ -95,7 +99,7 @@ Progress: ███░░░ 50% (3/6 phases complete)
 
 ## Session Continuity
 
-Last agent: gsd-execute-phase (orchestrator)
-Last action: Completed Phase 3 (API Integration + Response) — 3 plans, verified 6/6 must-haves; human checkpoint approved with all 7 tests passing
-Next action: Plan Phase 4 (History Panel)
+Last agent: gsd-execute-phase (plan executor)
+Last action: 2026-05-13 — Executed 04-01 (History Panel UI); tasks 1-3 committed; at human-verify checkpoint (Task 4)
+Next action: After "approved" from user, commit planning docs and mark Phase 4 complete
 Resume file: None
