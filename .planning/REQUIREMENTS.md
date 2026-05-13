@@ -7,12 +7,12 @@
 
 ### Configuration & Inputs
 
-- [ ] **CONF-01**: User can enter a system prompt in a resizable textarea (shared across all panels)
-- [ ] **CONF-02**: User can enter a user message in a resizable textarea (shared across all panels)
-- [ ] **CONF-03**: Each panel has an independent model selector spanning Anthropic (Claude Sonnet 4.5, Claude Haiku 4.5), OpenAI (GPT-4o, GPT-4o mini), and Google (Gemini 1.5 Pro, Gemini 1.5 Flash); the app starts with 2 panels
+- [x] **CONF-01**: User can enter a system prompt in a resizable textarea (shared across all panels)
+- [x] **CONF-02**: User can enter a user message in a resizable textarea (shared across all panels)
+- [x] **CONF-03**: Each panel has an independent model selector spanning Anthropic (Claude Sonnet 4.5, Claude Haiku 4.5), OpenAI (GPT-4o, GPT-4o mini), and Google (Gemini 2.5 Pro, Gemini 2.5 Flash); the app starts with 2 panels
 - [ ] **CONF-04**: User can adjust temperature via a slider (0.0–1.0, applied to all panels)
-- [ ] **CONF-05**: User can enter API keys for each provider (Anthropic, OpenAI, Google) in separate fields; each key is stored in React state only with a "Your key lives only in this browser session" notice; only the keys for providers in use are required
-- [ ] **CONF-06**: User can add additional model panels at any time; user can remove any panel as long as at least one panel remains; layout adapts in a responsive grid that auto-wraps as panels are added
+- [x] **CONF-05**: User can enter API keys for each provider (Anthropic, OpenAI, Google) in separate fields; each key is stored in React state only with a "Your key lives only in this browser session" notice; only the keys for providers in use are required
+- [x] **CONF-06**: User can add additional model panels at any time; user can remove any panel as long as at least one panel remains; layout adapts in a responsive grid that auto-wraps as panels are added
 
 ### Execution
 

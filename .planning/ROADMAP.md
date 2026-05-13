@@ -113,7 +113,7 @@ PromptLab is a single-screen React SPA for running the same prompt against N LLM
 | Phase | Name | Requirements | Status |
 |-------|------|--------------|--------|
 | 1 | Shell + Infrastructure | UI-01, UI-02 | Complete |
-| 2 | Input Surface | CONF-01, CONF-02, CONF-03, CONF-05, CONF-06 | Planned (3 plans) |
+| 2 | Input Surface | CONF-01, CONF-02, CONF-03, CONF-05, CONF-06 | Complete |
 | 3 | API Integration + Response | EXEC-01, EXEC-04, RESP-01, RESP-02, RESP-03, RESP-04 | Not started |
 | 4 | History Panel | HIST-01, HIST-02, HIST-03, HIST-04 | Not started |
 | 5 | Evaluation + Export | EVAL-01, EVAL-02, EXPO-01, EXPO-02 | Not started |
@@ -155,4 +155,4 @@ PromptLab is a single-screen React SPA for running the same prompt against N LLM
 ---
 
 *Roadmap created: 2026-05-12*
-*Last updated: 2026-05-13 — Phase 1 marked complete; Phase 2 planned (3 plans); Gemini 1.5 Pro/Flash corrected to Gemini 2.5 Pro/Flash in Phase 2 success criteria*
+*Last updated: 2026-05-13 — Phase 2 marked complete; Phase 3 is next*
