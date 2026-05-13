@@ -3,6 +3,7 @@ import SharedInputs from './components/SharedInputs'
 import PanelGrid from './components/PanelGrid'
 import ApiKeySection from './components/ApiKeySection'
 import RunButton from './components/RunButton'
+import HistoryPanel from './components/HistoryPanel'
 import { callProvider } from './lib/api'
 import type { Run } from './types'
 
@@ -79,6 +80,7 @@ function App() {
           />
           <div className="mt-6">
             <h2 className="text-sm font-medium text-gray-400 mb-4">History</h2>
+            <HistoryPanel runs={state.runs} />
           </div>
         </aside>
       </div>
