@@ -39,7 +39,7 @@ PromptLab is a single-screen React SPA for running the same prompt against N LLM
 **Success Criteria:**
 1. User can type a system prompt in a resizable textarea and a user message in a separate resizable textarea; both are shared inputs that sit above the panel grid and update in state as the user types.
 2. The app starts with 2 panels. User can click "Add Panel" to insert additional panels one at a time; user can click a remove control on any panel to delete it; at least 1 panel always remains (the remove control is hidden or disabled on the last panel). The panel grid auto-wraps in a responsive CSS grid as panels are added.
-3. Each panel has an independent model selector listing all 6 models across 3 providers (Claude Sonnet 4.5, Claude Haiku 4.5, GPT-4o, GPT-4o mini, Gemini 1.5 Pro, Gemini 1.5 Flash); changing the selector on one panel has no effect on any other panel.
+3. Each panel has an independent model selector listing all 6 models across 3 providers (Claude Sonnet 4.5, Claude Haiku 4.5, GPT-4o, GPT-4o mini, Gemini 2.5 Pro, Gemini 2.5 Flash); changing the selector on one panel has no effect on any other panel.
 4. User can enter API keys for Anthropic, OpenAI, and Google in separate labeled fields; each field displays a "Your key lives only in this browser session" notice; no key value is written to localStorage, sessionStorage, or sent over the network.
 
 ---
@@ -112,8 +112,8 @@ PromptLab is a single-screen React SPA for running the same prompt against N LLM
 
 | Phase | Name | Requirements | Status |
 |-------|------|--------------|--------|
-| 1 | Shell + Infrastructure | UI-01, UI-02 | Not started |
-| 2 | Input Surface | CONF-01, CONF-02, CONF-03, CONF-05, CONF-06 | Not started |
+| 1 | Shell + Infrastructure | UI-01, UI-02 | Complete |
+| 2 | Input Surface | CONF-01, CONF-02, CONF-03, CONF-05, CONF-06 | Planned (3 plans) |
 | 3 | API Integration + Response | EXEC-01, EXEC-04, RESP-01, RESP-02, RESP-03, RESP-04 | Not started |
 | 4 | History Panel | HIST-01, HIST-02, HIST-03, HIST-04 | Not started |
 | 5 | Evaluation + Export | EVAL-01, EVAL-02, EXPO-01, EXPO-02 | Not started |
@@ -155,4 +155,4 @@ PromptLab is a single-screen React SPA for running the same prompt against N LLM
 ---
 
 *Roadmap created: 2026-05-12*
-*Last updated: 2026-05-12 — rebuilt for N-panel dynamic comparison; Run record uses panels[] array; all phase goals and success criteria updated for add/remove panel UX and Promise.all simultaneous execution*
+*Last updated: 2026-05-13 — Phase 1 marked complete; Phase 2 planned (3 plans); Gemini 1.5 Pro/Flash corrected to Gemini 2.5 Pro/Flash in Phase 2 success criteria*
