@@ -66,7 +66,24 @@ Each task was committed atomically:
 2. **Task 2: HistoryPanel component** - `7b80953` (feat)
 3. **Task 3: App.tsx wiring** - `1e62b51` (feat)
 
-**Plan metadata:** pending docs commit
+**Plan metadata:** docs commit pending after human verification
+
+## Human Checkpoint Results
+
+All 12 checks passed (approved 2026-05-13).
+
+**Check 1 — Empty state:** "No runs yet. Hit Run to start comparing." shown before any run.
+**Check 2 — First run appears:** History entry appears immediately after run completes.
+**Check 3 — Reverse-chronological order:** Second run appears at top.
+**Check 4 — Multi-model badges:** Two-panel run shows two model badges.
+**Check 5 — Collapsed shows preview only:** No response text visible in collapsed state.
+**Check 6 — Expand reveals snapshot:** System Prompt, User Message, Temperature: 0, per-panel responses present.
+**Check 7 — Snapshot immutability (critical):** Editing textarea after run does NOT alter expanded history entry.
+**Check 8 — Multiple items expanded simultaneously:** Both entries remain open.
+**Check 9 — Click toggles closed:** Entry collapses correctly.
+**Check 10 — Session-only / refresh clears:** Reload shows empty state; no localStorage/sessionStorage entries.
+**Check 11 — Long response scrolls:** Response scrolls in max-h-32 box; aside stays w-80.
+**Check 12 — Error display:** Errored panel shows red error text in expanded view.
 
 ## Files Created/Modified
 - `src/components/HistoryItem.tsx` - Expand/collapse history entry reading immutably from run.panels
