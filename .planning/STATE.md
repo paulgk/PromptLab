@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-05-12)
 ## Current Phase
 
 Phase: 3 of 6 (API Integration)
-Plan: 1 of 3
+Plan: 2 of 3
 Status: In progress
-Last activity: 2026-05-13 - Completed 03-01-PLAN.md (callProvider API dispatcher)
+Last activity: 2026-05-13 - Completed 03-02-PLAN.md (run state + panel UI)
 
-Progress: ██░░░░ 36% (2/6 phases complete, Phase 3: 1/3 plans done)
+Progress: ██░░░░ 42% (2/6 phases complete, Phase 3: 2/3 plans done)
 
 ## Phase History
 
@@ -27,7 +27,7 @@ Progress: ██░░░░ 36% (2/6 phases complete, Phase 3: 1/3 plans done)
 
 - Phases completed: 2 / 6
 - Requirements delivered: 7 / 24 (UI-01, UI-02, CONF-01, CONF-02, CONF-03, CONF-05, CONF-06)
-- Plans executed: 5
+- Plans executed: 6
 
 ## Accumulated Context
 
@@ -57,7 +57,10 @@ Progress: ██░░░░ 36% (2/6 phases complete, Phase 3: 1/3 plans done)
 | MODEL_CONFIGS is single source of truth for model→provider→label mapping | No inline provider maps elsewhere; all lookups via src/constants/models.ts |
 | Minimum 1 panel enforced in reducer (not in UI) | REMOVE_PANEL returns unchanged state when panels.length <= 1; UI never validates this |
 | Panel IDs generated via crypto.randomUUID() in makePanel() only | Never generated in JSX render path; reducer is the sole source of panel IDs |
-| RunButton has no onClick in Phase 2 | Intentional placeholder; Phase 3 wires the onRun handler from useLabState |
+| RunButton onClick added in 03-02; wired to run handler in 03-03 | Placeholder pattern: add prop in same plan as UI work, wire in orchestration plan |
+| isLoading derived in PanelGrid (isRunning && !result), not stored in state | Avoids intermediate state window; RUN_START clears panelResults so derivation is always accurate |
+| RUN_COMPLETE sets isRunning=false in same return as populating panelResults | No render cycle where results appear but spinner still shows |
+| runs array prepends newest first | History panel in Phase 4 expects reverse-chronological order |
 | ApiKeyField is a non-exported subcomponent of ApiKeySection | Prevents misuse; only ApiKeySection is the public API for key input |
 | resize-y required on textareas | @tailwindcss/forms sets resize:none by default; resize-y overrides it |
 
@@ -88,6 +91,6 @@ Progress: ██░░░░ 36% (2/6 phases complete, Phase 3: 1/3 plans done)
 ## Session Continuity
 
 Last agent: gsd-execute-plan
-Last action: Completed 03-01-PLAN.md — callProvider API dispatcher in src/lib/api.ts, all grep anchors passing, tsc + eslint clean
-Next action: Execute 03-02-PLAN.md (useLabState hook wiring)
+Last action: Completed 03-02-PLAN.md — run state + panel UI; 3 tasks, 4 files modified, tsc + eslint clean
+Next action: Execute 03-03-PLAN.md (App.tsx orchestration — wire RUN_START/RUN_COMPLETE + callProvider)
 Resume file: None
