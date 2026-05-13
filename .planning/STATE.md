@@ -10,24 +10,24 @@ See: .planning/PROJECT.md (updated 2026-05-12)
 ## Current Phase
 
 Phase: 2 of 6 (Input Surface)
-Plan: 1 of 3
+Plan: 2 of 3
 Status: In progress
-Last activity: 2026-05-13 - Completed 02-01-PLAN.md (state foundation)
+Last activity: 2026-05-13 - Completed 02-02-PLAN.md (input surface components)
 
-Progress: █░░░░░ 17% (1/6 phases complete, plan 02-01 done)
+Progress: █░░░░░ 17% (1/6 phases complete, plans 02-01 and 02-02 done)
 
 ## Phase History
 
 | Phase | Name | Status | Plans | Completed |
 |-------|------|--------|-------|-----------|
 | 1 | Shell + Infrastructure | Complete | 1/1 | 2026-05-13 |
-| 2 | Input Surface | In progress | 1/? | — |
+| 2 | Input Surface | In progress | 2/3 | — |
 
 ## Performance Metrics
 
 - Phases completed: 1 / 6
 - Requirements delivered: 2 / 24 (UI-01, UI-02 Complete)
-- Plans executed: 2
+- Plans executed: 3
 
 ## Accumulated Context
 
@@ -52,6 +52,9 @@ Progress: █░░░░░ 17% (1/6 phases complete, plan 02-01 done)
 | MODEL_CONFIGS is single source of truth for model→provider→label mapping | No inline provider maps elsewhere; all lookups via src/constants/models.ts |
 | Minimum 1 panel enforced in reducer (not in UI) | REMOVE_PANEL returns unchanged state when panels.length <= 1; UI never validates this |
 | Panel IDs generated via crypto.randomUUID() in makePanel() only | Never generated in JSX render path; reducer is the sole source of panel IDs |
+| RunButton has no onClick in Phase 2 | Intentional placeholder; Phase 3 wires the onRun handler from useLabState |
+| ApiKeyField is a non-exported subcomponent of ApiKeySection | Prevents misuse; only ApiKeySection is the public API for key input |
+| resize-y required on textareas | @tailwindcss/forms sets resize:none by default; resize-y overrides it |
 
 ### Critical Pitfalls (from research + Phase 1 execution)
 
@@ -80,6 +83,6 @@ Progress: █░░░░░ 17% (1/6 phases complete, plan 02-01 done)
 ## Session Continuity
 
 Last agent: gsd-execute-plan
-Last action: Completed 02-01-PLAN.md — state foundation (ModelId update, MODEL_CONFIGS, useLabState hook)
-Next action: Execute Phase 2 Plan 02 — input surface UI components
+Last action: Completed 02-02-PLAN.md — 5 presentational components (SharedInputs, RunButton, Panel, PanelGrid, ApiKeySection)
+Next action: Execute Phase 2 Plan 03 — App.tsx wiring (compose components with useLabState)
 Resume file: None
