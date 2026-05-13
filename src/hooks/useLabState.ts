@@ -1,5 +1,5 @@
 import { useReducer } from 'react'
-import type { PanelConfig, ApiKeys, ModelId, Provider } from '../types'
+import type { PanelConfig, ApiKeys, ModelId, Provider, PanelResult, Run } from '../types'
 import { DEFAULT_MODEL_ID, MODEL_CONFIGS } from '../constants/models'
 
 export interface LabState {
@@ -7,6 +7,9 @@ export interface LabState {
   userMessage: string
   panels: PanelConfig[]
   apiKeys: ApiKeys
+  isRunning: boolean
+  panelResults: Record<string, PanelResult>
+  runs: Run[]
 }
 
 export type LabAction =
@@ -16,6 +19,8 @@ export type LabAction =
   | { type: 'REMOVE_PANEL'; panelId: string }
   | { type: 'SET_PANEL_MODEL'; panelId: string; modelId: ModelId }
   | { type: 'SET_API_KEY'; provider: Provider; value: string }
+  | { type: 'RUN_START' }
+  | { type: 'RUN_COMPLETE'; run: Run }
 
 function makePanel(modelId: ModelId = DEFAULT_MODEL_ID): PanelConfig {
   return {
@@ -30,6 +35,9 @@ const initialState: LabState = {
   userMessage: '',
   panels: [makePanel(), makePanel()],
   apiKeys: { anthropic: '', openai: '', google: '' },
+  isRunning: false,
+  panelResults: {},
+  runs: [],
 }
 
 function labReducer(state: LabState, action: LabAction): LabState {
@@ -54,6 +62,20 @@ function labReducer(state: LabState, action: LabAction): LabState {
       }
     case 'SET_API_KEY':
       return { ...state, apiKeys: { ...state.apiKeys, [action.provider]: action.value } }
+    case 'RUN_START':
+      return { ...state, isRunning: true, panelResults: {} }
+    case 'RUN_COMPLETE': {
+      const panelResults: Record<string, PanelResult> = {}
+      for (const result of action.run.panels) {
+        panelResults[result.panelId] = result
+      }
+      return {
+        ...state,
+        isRunning: false,
+        panelResults,
+        runs: [action.run, ...state.runs],
+      }
+    }
     default:
       return state
   }
