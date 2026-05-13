@@ -5,8 +5,8 @@ export type ModelId =
   | 'claude-haiku-4-5'
   | 'gpt-4o'
   | 'gpt-4o-mini'
-  | 'gemini-1.5-pro'
-  | 'gemini-1.5-flash'
+  | 'gemini-2.5-pro'
+  | 'gemini-2.5-flash'
 
 export interface PanelConfig {
   id: string
