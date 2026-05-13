@@ -35,7 +35,14 @@ function classifyOpenAIError(err: unknown): {
   if (err instanceof OpenAI.RateLimitError) {
     return { errorType: 'rateLimit', errorMessage }
   }
+  // OpenAI does not include CORS headers on 401 responses, so the browser's fetch
+  // rejects entirely — the SDK never sees the status code and wraps it as
+  // APIConnectionError. Treat the generic "Connection error." as a possible auth
+  // failure and surface both possibilities to the user.
   if (err instanceof OpenAI.APIConnectionError) {
+    if (errorMessage === 'Connection error.') {
+      return { errorType: 'auth', errorMessage: 'Connection error — check your OpenAI API key.' }
+    }
     return { errorType: 'network', errorMessage }
   }
   return { errorType: 'generic', errorMessage }
