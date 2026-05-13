@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-05-12)
 
 **Core value:** A developer can run the same prompt against any number of LLMs simultaneously, score each response independently, and export the full comparison session as JSON — entirely in the browser.
-**Current focus:** Phase 3 — API Integration
+**Current focus:** Phase 4 — History Panel
 
 ## Current Phase
 
-Phase: 3 of 6 (API Integration)
-Plan: 2 of 3
-Status: In progress
-Last activity: 2026-05-13 - Completed 03-02-PLAN.md (run state + panel UI)
+Phase: 4 of 6 (History Panel)
+Plan: not started
+Status: Not started
+Last activity: 2026-05-13 - Completed Phase 3 (API Integration + Response) — all 3 plans, verified 6/6 must-haves
 
-Progress: ██░░░░ 42% (2/6 phases complete, Phase 3: 2/3 plans done)
+Progress: ███░░░ 50% (3/6 phases complete)
 
 ## Phase History
 
@@ -22,12 +22,13 @@ Progress: ██░░░░ 42% (2/6 phases complete, Phase 3: 2/3 plans done)
 |-------|------|--------|-------|-----------|
 | 1 | Shell + Infrastructure | Complete | 1/1 | 2026-05-13 |
 | 2 | Input Surface | Complete | 3/3 | 2026-05-13 |
+| 3 | API Integration + Response | Complete | 3/3 | 2026-05-13 |
 
 ## Performance Metrics
 
-- Phases completed: 2 / 6
-- Requirements delivered: 7 / 24 (UI-01, UI-02, CONF-01, CONF-02, CONF-03, CONF-05, CONF-06)
-- Plans executed: 6
+- Phases completed: 3 / 6
+- Requirements delivered: 13 / 24 (UI-01, UI-02, CONF-01, CONF-02, CONF-03, CONF-05, CONF-06, EXEC-01, EXEC-04, RESP-01, RESP-02, RESP-03, RESP-04)
+- Plans executed: 9
 
 ## Accumulated Context
 
@@ -63,6 +64,10 @@ Progress: ██░░░░ 42% (2/6 phases complete, Phase 3: 2/3 plans done)
 | runs array prepends newest first | History panel in Phase 4 expects reverse-chronological order |
 | ApiKeyField is a non-exported subcomponent of ApiKeySection | Prevents misuse; only ApiKeySection is the public API for key input |
 | resize-y required on textareas | @tailwindcss/forms sets resize:none by default; resize-y overrides it |
+| Input snapshot before RUN_START in handleRun | Locks Run record to values at click-time; post-click edits don't alter history |
+| canRun checks requiredProviders (Set from active panels), not all 3 providers | User only needs keys for providers currently in use across active panels |
+| No try/catch around Promise.all in handleRun | callProvider never throws; catch would leave isRunning stuck true on unexpected errors |
+| OpenAI browser CORS bug: 401 responses arrive as APIConnectionError "Connection error." | OpenAI doesn't include CORS headers on 401; browser fetch rejects before SDK sees status; reclassified as auth type with hint message |
 
 ### Critical Pitfalls (from research + Phase 1 execution)
 
@@ -78,7 +83,7 @@ Progress: ██░░░░ 42% (2/6 phases complete, Phase 3: 2/3 plans done)
 
 1. ~~Canonical model IDs~~ RESOLVED (02-01): gemini-2.5-pro and gemini-2.5-flash confirmed; full MODEL_CONFIGS in src/constants/models.ts
 2. ~~`max_tokens` exposure~~ RESOLVED (03-01): hardcoded at 4096; configurable field deferred to Phase 6 polish
-3. CORS confirmation for all three providers — empirically true that all three allow browser-direct calls, but not formally documented for all; verify with a test call before finalizing no-backend architecture
+3. ~~CORS confirmation for all three providers~~ RESOLVED (03-03): All three confirmed via live human checkpoint. Anthropic and Google return full CORS headers. OpenAI DOES support CORS on success, but omits CORS headers on 401 responses (causing auth errors to appear as network errors — handled in classifyOpenAIError).
 
 ### Todos
 
@@ -90,7 +95,7 @@ Progress: ██░░░░ 42% (2/6 phases complete, Phase 3: 2/3 plans done)
 
 ## Session Continuity
 
-Last agent: gsd-execute-plan
-Last action: Completed 03-02-PLAN.md — run state + panel UI; 3 tasks, 4 files modified, tsc + eslint clean
-Next action: Execute 03-03-PLAN.md (App.tsx orchestration — wire RUN_START/RUN_COMPLETE + callProvider)
+Last agent: gsd-execute-phase (orchestrator)
+Last action: Completed Phase 3 (API Integration + Response) — 3 plans, verified 6/6 must-haves; human checkpoint approved with all 7 tests passing
+Next action: Plan Phase 4 (History Panel)
 Resume file: None

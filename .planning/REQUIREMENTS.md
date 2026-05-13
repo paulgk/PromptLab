@@ -16,17 +16,17 @@
 
 ### Execution
 
-- [ ] **EXEC-01**: User can click Run to send the current system prompt, user message, and temperature to all active panels simultaneously
+- [x] **EXEC-01**: User can click Run to send the current system prompt, user message, and temperature to all active panels simultaneously
 - [ ] **EXEC-02**: User can press Cmd+Enter (Mac) / Ctrl+Enter (Windows) as a keyboard shortcut for Run
 - [ ] **EXEC-03**: User can click a Clear button to reset all input fields and start fresh
-- [ ] **EXEC-04**: Each panel shows a loading indicator independently while its API call is in flight; Run is disabled until all active panels have settled
+- [x] **EXEC-04**: Each panel shows a loading indicator independently while its API call is in flight; Run is disabled until all active panels have settled
 
 ### Response
 
-- [ ] **RESP-01**: Each panel displays its response text after its API call completes
-- [ ] **RESP-02**: Each panel displays latency in milliseconds
-- [ ] **RESP-03**: Each panel displays input and output token counts
-- [ ] **RESP-04**: Each panel displays typed error messages if its API call fails: authentication failure, rate limit exceeded, network error, and generic API error are each distinct
+- [x] **RESP-01**: Each panel displays its response text after its API call completes
+- [x] **RESP-02**: Each panel displays latency in milliseconds
+- [x] **RESP-03**: Each panel displays input and output token counts
+- [x] **RESP-04**: Each panel displays typed error messages if its API call fails: authentication failure, rate limit exceeded, network error, and generic API error are each distinct
 
 ### History
 
@@ -92,14 +92,14 @@
 | CONF-04 | 6 | Pending |
 | CONF-05 | 2 | Pending |
 | CONF-06 | 2 | Pending |
-| EXEC-01 | 3 | Pending |
+| EXEC-01 | 3 | Complete |
 | EXEC-02 | 6 | Pending |
 | EXEC-03 | 6 | Pending |
-| EXEC-04 | 3 | Pending |
-| RESP-01 | 3 | Pending |
-| RESP-02 | 3 | Pending |
-| RESP-03 | 3 | Pending |
-| RESP-04 | 3 | Pending |
+| EXEC-04 | 3 | Complete |
+| RESP-01 | 3 | Complete |
+| RESP-02 | 3 | Complete |
+| RESP-03 | 3 | Complete |
+| RESP-04 | 3 | Complete |
 | HIST-01 | 4 | Pending |
 | HIST-02 | 4 | Pending |
 | HIST-03 | 4 | Pending |
