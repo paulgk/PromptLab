@@ -30,10 +30,10 @@
 
 ### History
 
-- [ ] **HIST-01**: A history panel shows all comparison runs from the current session in reverse-chronological order
-- [ ] **HIST-02**: Each history item shows all models used in that run, the timestamp, per-panel scores (if set), and a truncated preview of the user message
-- [ ] **HIST-03**: User can expand a history item to see full inputs and all panel responses captured at run time — not current editor state
-- [ ] **HIST-04**: History is session-only — cleared when the page is refreshed
+- [x] **HIST-01**: A history panel shows all comparison runs from the current session in reverse-chronological order
+- [x] **HIST-02**: Each history item shows all models used in that run, the timestamp, per-panel scores (if set), and a truncated preview of the user message
+- [x] **HIST-03**: User can expand a history item to see full inputs and all panel responses captured at run time — not current editor state
+- [x] **HIST-04**: History is session-only — cleared when the page is refreshed
 
 ### Evaluation
 
@@ -100,10 +100,10 @@
 | RESP-02 | 3 | Complete |
 | RESP-03 | 3 | Complete |
 | RESP-04 | 3 | Complete |
-| HIST-01 | 4 | Pending |
-| HIST-02 | 4 | Pending |
-| HIST-03 | 4 | Pending |
-| HIST-04 | 4 | Pending |
+| HIST-01 | 4 | Complete |
+| HIST-02 | 4 | Complete |
+| HIST-03 | 4 | Complete |
+| HIST-04 | 4 | Complete |
 | EVAL-01 | 5 | Pending |
 | EVAL-02 | 5 | Pending |
 | EXPO-01 | 5 | Pending |

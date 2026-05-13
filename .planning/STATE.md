@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-05-12)
 
 **Core value:** A developer can run the same prompt against any number of LLMs simultaneously, score each response independently, and export the full comparison session as JSON — entirely in the browser.
-**Current focus:** Phase 4 — History Panel
+**Current focus:** Phase 5 — Evaluation + Export
 
 ## Current Phase
 
-Phase: 4 of 6 (History Panel)
-Plan: 1 of 1 (awaiting human verification — checkpoint Task 4)
-Status: In progress
-Last activity: 2026-05-13 - Completed 04-01 tasks 1-3; at checkpoint for human verification
+Phase: 5 of 6 (Evaluation + Export)
+Plan: 0 of ? (not yet planned)
+Status: Not started
+Last activity: 2026-05-13 - Phase 4 complete; human verification approved (all 12 checks passed)
 
-Progress: ███░░░ 50% (3/6 phases complete — Phase 4 in progress)
+Progress: ████░░ 67% (4/6 phases complete)
 
 ## Phase History
 
@@ -23,12 +23,13 @@ Progress: ███░░░ 50% (3/6 phases complete — Phase 4 in progress)
 | 1 | Shell + Infrastructure | Complete | 1/1 | 2026-05-13 |
 | 2 | Input Surface | Complete | 3/3 | 2026-05-13 |
 | 3 | API Integration + Response | Complete | 3/3 | 2026-05-13 |
+| 4 | History Panel | Complete | 1/1 | 2026-05-13 |
 
 ## Performance Metrics
 
-- Phases completed: 3 / 6
-- Requirements delivered: 13 / 24 (UI-01, UI-02, CONF-01, CONF-02, CONF-03, CONF-05, CONF-06, EXEC-01, EXEC-04, RESP-01, RESP-02, RESP-03, RESP-04)
-- Plans executed: 9
+- Phases completed: 4 / 6
+- Requirements delivered: 17 / 24 (UI-01, UI-02, CONF-01, CONF-02, CONF-03, CONF-05, CONF-06, EXEC-01, EXEC-04, RESP-01, RESP-02, RESP-03, RESP-04, HIST-01, HIST-02, HIST-03, HIST-04)
+- Plans executed: 10
 
 ## Accumulated Context
 
@@ -99,7 +100,7 @@ Progress: ███░░░ 50% (3/6 phases complete — Phase 4 in progress)
 
 ## Session Continuity
 
-Last agent: gsd-execute-phase (plan executor)
-Last action: 2026-05-13 — Executed 04-01 (History Panel UI); tasks 1-3 committed; at human-verify checkpoint (Task 4)
-Next action: After "approved" from user, commit planning docs and mark Phase 4 complete
+Last agent: gsd-execute-phase (orchestrator)
+Last action: 2026-05-13 — Phase 4 complete; verified 9/9 must-haves; planning docs updated
+Next action: Plan Phase 5 (Evaluation + Export) — /gsd:plan-phase 5
 Resume file: None
