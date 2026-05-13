@@ -23,7 +23,7 @@ The three AI provider SDKs are installable and work in browser environments, but
 ### Core
 
 | Library | Current Version | Purpose | Why Standard |
-|---------|----------------|---------|--------------|
+| --- | --- | --- | --- |
 | vite | 8.0.12 | Build tool + dev server | Template default; Rolldown-powered |
 | @vitejs/plugin-react | 6.0.1 | React HMR + JSX | Ships alongside Vite 8; uses Oxc (no Babel) |
 | react + react-dom | 19.2.6 | UI runtime | Default in `create-vite` template as of 2025 |
@@ -34,7 +34,7 @@ The three AI provider SDKs are installable and work in browser environments, but
 ### AI Provider SDKs
 
 | Library | Current Version | Purpose | Notes |
-|---------|----------------|---------|-------|
+| --- | --- | --- | --- |
 | @anthropic-ai/sdk | 0.95.2 | Anthropic/Claude API | Needs `dangerouslyAllowBrowser: true` + node polyfills |
 | openai | 6.37.0 | OpenAI API | Needs `dangerouslyAllowBrowser: true` |
 | @google/genai | 2.1.0 | Google Gemini API | Browser-native; no polyfills needed |
@@ -42,7 +42,7 @@ The three AI provider SDKs are installable and work in browser environments, but
 ### Supporting
 
 | Library | Current Version | Purpose | When to Use |
-|---------|----------------|---------|-------------|
+| --- | --- | --- | --- |
 | vite-plugin-node-polyfills | 0.26.0 | Polyfill `node:crypto`, `node:stream` etc. | Required for `@anthropic-ai/sdk` in browser |
 | @tailwindcss/forms | 0.5.11 | Form style resets | Install separately; loaded via `@plugin` in CSS |
 | @types/react | 19.2.14 | React type definitions | Required for TypeScript |
@@ -51,7 +51,7 @@ The three AI provider SDKs are installable and work in browser environments, but
 ### Alternatives Considered
 
 | Instead of | Could Use | Tradeoff |
-|------------|-----------|----------|
+| --- | --- | --- |
 | @tailwindcss/vite | PostCSS setup (v3 approach) | PostCSS works but requires tailwind.config.js and is slower; v4 Vite plugin is the canonical path |
 | @vitejs/plugin-react | @vitejs/plugin-react-swc | plugin-react now uses Oxc; swc plugin is no longer the performance choice |
 | @google/genai | @google/generative-ai | generative-ai is EOL (Nov 2025); genai is the current SDK |
@@ -219,18 +219,18 @@ Source: Official Vercel docs for Vite SPAs — https://vercel.com/docs/framework
 
 ### Anti-Patterns to Avoid
 
-- **Creating `tailwind.config.js`:** v4 does not use this file. All config is CSS-first. Creating this file is a sign you're mixing v3 and v4 approaches.
-- **Using `@tailwind base/components/utilities` directives:** v3 syntax. v4 uses `@import "tailwindcss"` only.
-- **Using `darkMode: 'class'` or `darkMode: 'media'` anywhere:** These are v3-only config keys. In v4, dark mode variant is controlled by `@custom-variant` in CSS.
-- **Importing `@google/generative-ai`:** This package is EOL (Nov 30, 2025). Use `@google/genai`.
-- **Setting `resolve.alias` for Node built-ins manually:** `vite-plugin-node-polyfills` handles this. Don't duplicate with manual `resolve.alias` entries for `crypto`, `stream`, etc.
+- **Creating ****`tailwind.config.js`****:** v4 does not use this file. All config is CSS-first. Creating this file is a sign you're mixing v3 and v4 approaches.
+- **Using ****`@tailwind base/components/utilities`**** directives:** v3 syntax. v4 uses `@import "tailwindcss"` only.
+- **Using ****`darkMode: 'class'`**** or ****`darkMode: 'media'`**** anywhere:** These are v3-only config keys. In v4, dark mode variant is controlled by `@custom-variant` in CSS.
+- **Importing ****`@google/generative-ai`****:** This package is EOL (Nov 30, 2025). Use `@google/genai`.
+- **Setting ****`resolve.alias`**** for Node built-ins manually:** `vite-plugin-node-polyfills` handles this. Don't duplicate with manual `resolve.alias` entries for `crypto`, `stream`, etc.
 
 ---
 
 ## Don't Hand-Roll
 
 | Problem | Don't Build | Use Instead | Why |
-|---------|-------------|-------------|-----|
+| --- | --- | --- | --- |
 | Node `crypto`/`stream` in browser | Custom Vite alias config | `vite-plugin-node-polyfills` | 40+ modules, handles `node:` protocol syntax, Buffer globals |
 | Tailwind v4 integration | PostCSS config | `@tailwindcss/vite` plugin | Tighter HMR integration, faster builds, zero config |
 | CSS-based dark mode | Custom media query CSS | `@custom-variant dark` directive | One line, correct selector specificity, toggle-compatible |
@@ -426,7 +426,7 @@ export const _googleCheck = typeof GoogleGenAI
 ## State of the Art
 
 | Old Approach (Prior Decision) | Current Approach | Changed | Impact |
-|-------------------------------|------------------|---------|--------|
+| --- | --- | --- | --- |
 | Vite 5 | Vite 8 (Rolldown) | March 2026 | Rollup config → rolldownOptions; esbuild → Oxc |
 | React 18 | React 19.2 | Dec 2024 | Minor for simple hooks; `React.FC` deprecated |
 | TypeScript 5 | TypeScript 6 | 2025 | `erasableSyntaxOnly` default; no `enum` by default |
