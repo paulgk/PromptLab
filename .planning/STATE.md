@@ -10,23 +10,24 @@ See: .planning/PROJECT.md (updated 2026-05-12)
 ## Current Phase
 
 Phase: 2 of 6 (Input Surface)
-Plan: Not started
-Status: Not started
-Last activity: 2026-05-13 - Phase 1 verified ✓ (UI-01, UI-02 Complete)
+Plan: 1 of 3
+Status: In progress
+Last activity: 2026-05-13 - Completed 02-01-PLAN.md (state foundation)
 
-Progress: █░░░░░ 17% (1/6 phases)
+Progress: █░░░░░ 17% (1/6 phases complete, plan 02-01 done)
 
 ## Phase History
 
 | Phase | Name | Status | Plans | Completed |
 |-------|------|--------|-------|-----------|
 | 1 | Shell + Infrastructure | Complete | 1/1 | 2026-05-13 |
+| 2 | Input Surface | In progress | 1/? | — |
 
 ## Performance Metrics
 
 - Phases completed: 1 / 6
 - Requirements delivered: 2 / 24 (UI-01, UI-02 Complete)
-- Plans executed: 1
+- Plans executed: 2
 
 ## Accumulated Context
 
@@ -47,6 +48,10 @@ Progress: █░░░░░ 17% (1/6 phases)
 | `dangerouslyAllowBrowser: true` on Anthropic SDK client | Hard runtime error without this flag; instantiate client in a factory function, never at module scope |
 | One API key per provider in separate labeled fields | Anthropic, OpenAI, and Google each get their own field; only keys for providers currently in use are required |
 | Temperature slider deferred to Phase 6 | Table-stakes polish; does not block core API integration in Phase 3 |
+| gemini-2.5-pro and gemini-2.5-flash replace gemini-1.5 variants | 2.5 are current GA models; 1.5 IDs removed from codebase entirely |
+| MODEL_CONFIGS is single source of truth for model→provider→label mapping | No inline provider maps elsewhere; all lookups via src/constants/models.ts |
+| Minimum 1 panel enforced in reducer (not in UI) | REMOVE_PANEL returns unchanged state when panels.length <= 1; UI never validates this |
+| Panel IDs generated via crypto.randomUUID() in makePanel() only | Never generated in JSX render path; reducer is the sole source of panel IDs |
 
 ### Critical Pitfalls (from research + Phase 1 execution)
 
@@ -60,7 +65,7 @@ Progress: █░░░░░ 17% (1/6 phases)
 
 ### Open Questions
 
-1. Canonical model IDs — verify `claude-sonnet-4-5`, `claude-haiku-4-5`, `gpt-4o`, `gpt-4o-mini`, `gemini-1.5-pro`, `gemini-1.5-flash` are current GA identifiers before wiring into model selectors
+1. ~~Canonical model IDs~~ RESOLVED (02-01): gemini-2.5-pro and gemini-2.5-flash confirmed; full MODEL_CONFIGS in src/constants/models.ts
 2. `max_tokens` exposure — decide at Phase 3: configurable field or hardcoded generous default (e.g. 4096) with a visible `stop_reason` indicator
 3. CORS confirmation for all three providers — empirically true that all three allow browser-direct calls, but not formally documented for all; verify with a test call before finalizing no-backend architecture
 
@@ -74,7 +79,7 @@ Progress: █░░░░░ 17% (1/6 phases)
 
 ## Session Continuity
 
-Last agent: gsd-verifier
-Last action: Phase 1 verified passed — all must-haves confirmed against codebase; UI-01 and UI-02 marked Complete
-Next action: Run `/gsd:plan-phase 2` to plan Phase 2 — Input Surface
+Last agent: gsd-execute-plan
+Last action: Completed 02-01-PLAN.md — state foundation (ModelId update, MODEL_CONFIGS, useLabState hook)
+Next action: Execute Phase 2 Plan 02 — input surface UI components
 Resume file: None
