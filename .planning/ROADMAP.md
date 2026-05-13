@@ -59,6 +59,13 @@ PromptLab is a single-screen React SPA for running the same prompt against N LLM
 4. If a panel's API call fails, that panel displays a typed error message distinguishing authentication failure, rate limit exceeded, network error, and generic API error; other panels are unaffected and display their results normally.
 5. Each completed run is stored as a `Run` record with a `panels: PanelResult[]` array — one entry per active panel — capturing model, provider, response text, latency, input tokens, output tokens, and error state; the shape is not fixed to two panels.
 
+**Plans:** 3 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — Provider API layer (src/lib/api.ts): callProvider dispatcher + typed error classifier across Anthropic, OpenAI, Google
+- [ ] 03-02-PLAN.md — State extension (useLabState: isRunning, panelResults, runs, RUN_START/RUN_COMPLETE) + UI update (Panel idle/loading/success/error states, RunButton onClick, PanelGrid threading)
+- [ ] 03-03-PLAN.md — App.tsx orchestration (handleRun, Promise.all, canRun derivation) + human-verify end-to-end checkpoint with real API calls
+
 ---
 
 ### Phase 4 — History Panel
@@ -114,7 +121,7 @@ PromptLab is a single-screen React SPA for running the same prompt against N LLM
 |-------|------|--------------|--------|
 | 1 | Shell + Infrastructure | UI-01, UI-02 | Complete |
 | 2 | Input Surface | CONF-01, CONF-02, CONF-03, CONF-05, CONF-06 | Complete |
-| 3 | API Integration + Response | EXEC-01, EXEC-04, RESP-01, RESP-02, RESP-03, RESP-04 | Not started |
+| 3 | API Integration + Response | EXEC-01, EXEC-04, RESP-01, RESP-02, RESP-03, RESP-04 | Planned |
 | 4 | History Panel | HIST-01, HIST-02, HIST-03, HIST-04 | Not started |
 | 5 | Evaluation + Export | EVAL-01, EVAL-02, EXPO-01, EXPO-02 | Not started |
 | 6 | Polish + Table Stakes | CONF-04, EXEC-02, EXEC-03 | Not started |
@@ -155,4 +162,4 @@ PromptLab is a single-screen React SPA for running the same prompt against N LLM
 ---
 
 *Roadmap created: 2026-05-12*
-*Last updated: 2026-05-13 — Phase 2 marked complete; Phase 3 is next*
+*Last updated: 2026-05-13 — Phase 3 plans created (3 plans, sequential waves 1→2→3)*
