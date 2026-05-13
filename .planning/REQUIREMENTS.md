@@ -47,8 +47,8 @@
 
 ### Interface
 
-- [ ] **UI-01**: The app uses a dark theme by default with a clean developer aesthetic built with Tailwind CSS
-- [ ] **UI-02**: The app builds as a static Vite bundle and deploys to Vercel without any server-side configuration
+- [x] **UI-01**: The app uses a dark theme by default with a clean developer aesthetic built with Tailwind CSS
+- [x] **UI-02**: The app builds as a static Vite bundle and deploys to Vercel without any server-side configuration
 
 ## v2 Requirements
 
@@ -108,8 +108,8 @@
 | EVAL-02 | 5 | Pending |
 | EXPO-01 | 5 | Pending |
 | EXPO-02 | 5 | Pending |
-| UI-01 | 1 | Pending |
-| UI-02 | 1 | Pending |
+| UI-01 | 1 | Complete |
+| UI-02 | 1 | Complete |
 
 **Coverage:**
 - v1 requirements: 24 total
