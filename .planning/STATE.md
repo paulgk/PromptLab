@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-05-12)
 ## Current Phase
 
 Phase: 5 of 6 (Evaluation + Export)
-Plan: 0 of ? (not yet planned)
-Status: Not started
-Last activity: 2026-05-13 - Phase 4 complete; human verification approved (all 12 checks passed)
+Plan: 1 of 2 (in progress)
+Status: In progress
+Last activity: 2026-05-14 - Completed 05-01-PLAN.md (state foundation: SET_SCORE, SET_NOTES, exportRuns)
 
-Progress: ████░░ 67% (4/6 phases complete)
+Progress: ████░░ 67% (4/6 phases complete; 05-01 done)
 
 ## Phase History
 
@@ -73,6 +73,10 @@ Progress: ████░░ 67% (4/6 phases complete)
 | canRun checks requiredProviders (Set from active panels), not all 3 providers | User only needs keys for providers currently in use across active panels |
 | No try/catch around Promise.all in handleRun | callProvider never throws; catch would leave isRunning stuck true on unexpected errors |
 | OpenAI browser CORS bug: 401 responses arrive as APIConnectionError "Connection error." | OpenAI doesn't include CORS headers on 401; browser fetch rejects before SDK sees status; reclassified as auth type with hint message |
+| score typed as 1\|2\|3\|4\|5\|null (not undefined) in SET_SCORE action | JSON.stringify silently drops undefined; null is preserved as explicit "score": null in export (satisfies EXPO-02) |
+| SET_SCORE re-syncs panelResults only for most-recent run (isLatestRun guard) | panelResults drives live PanelGrid; scoring older runs via history must not overwrite it — only runs changes |
+| exportRuns has no try/catch | Silent failure worse than console error for developer-facing tool; Blob/URL/anchor available in all target browsers |
+| Wave isolation: state primitives in Wave 1 (05-01), UI wiring in Wave 2 (05-02) | Keeps reducer logic out of UI plans; Plan 02 is pure wiring exercise |
 
 ### Critical Pitfalls (from research + Phase 1 execution)
 
@@ -90,6 +94,10 @@ Progress: ████░░ 67% (4/6 phases complete)
 2. ~~`max_tokens` exposure~~ RESOLVED (03-01): hardcoded at 4096; configurable field deferred to Phase 6 polish
 3. ~~CORS confirmation for all three providers~~ RESOLVED (03-03): All three confirmed via live human checkpoint. Anthropic and Google return full CORS headers. OpenAI DOES support CORS on success, but omits CORS headers on 401 responses (causing auth errors to appear as network errors — handled in classifyOpenAIError).
 
+### Roadmap Evolution
+
+- Phase 7 added 2026-05-14: UX Overhaul — all 12 improvements confirmed by user (collapse system prompt, API keys in header popover, free-height responses, history as bottom drawer, provider color badges, chips in panel header, diff mode, copy button, focused full-width view, inline temp slider, inline Run button)
+
 ### Todos
 
 (none)
@@ -100,7 +108,7 @@ Progress: ████░░ 67% (4/6 phases complete)
 
 ## Session Continuity
 
-Last agent: gsd-execute-phase (orchestrator)
-Last action: 2026-05-13 — Phase 4 complete; verified 9/9 must-haves; planning docs updated
-Next action: Plan Phase 5 (Evaluation + Export) — /gsd:plan-phase 5
+Last agent: gsd-execute-plan (05-01)
+Last action: 2026-05-14 — Completed 05-01-PLAN.md; SET_SCORE/SET_NOTES/exportRuns implemented; build green
+Next action: Execute Plan 02 (05-02) — UI wiring for score buttons, notes textarea, Export button
 Resume file: None
