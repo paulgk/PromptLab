@@ -5,6 +5,8 @@ import ApiKeySection from './components/ApiKeySection'
 import RunButton from './components/RunButton'
 import HistoryPanel from './components/HistoryPanel'
 import { callProvider } from './lib/api'
+import { exportRuns } from './lib/exportRuns'
+import { Download } from 'lucide-react'
 import type { Run } from './types'
 
 function App() {
@@ -70,6 +72,13 @@ function App() {
             onAddPanel={() => dispatch({ type: 'ADD_PANEL' })}
             onRemovePanel={id => dispatch({ type: 'REMOVE_PANEL', panelId: id })}
             onChangeModel={(id, modelId) => dispatch({ type: 'SET_PANEL_MODEL', panelId: id, modelId })}
+            onSetScore={(panelId, score) => {
+              // Always target the most-recent run — score controls only appear on live panels.
+              // state.runs[0] is the latest run because RUN_COMPLETE prepends.
+              const latestRun = state.runs[0]
+              if (!latestRun) return
+              dispatch({ type: 'SET_SCORE', runId: latestRun.id, panelId, score })
+            }}
           />
         </main>
 
@@ -79,8 +88,24 @@ function App() {
             onSetKey={(provider, value) => dispatch({ type: 'SET_API_KEY', provider, value })}
           />
           <div className="mt-6">
-            <h2 className="text-sm font-medium text-gray-400 mb-4">History</h2>
-            <HistoryPanel runs={state.runs} />
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-sm font-medium text-gray-400">History</h2>
+              <button
+                type="button"
+                onClick={() => exportRuns(state.runs)}
+                disabled={state.runs.length === 0}
+                className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                aria-label="Export session as JSON"
+                title="Export session as JSON"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Export
+              </button>
+            </div>
+            <HistoryPanel
+              runs={state.runs}
+              onSetNotes={(runId, notes) => dispatch({ type: 'SET_NOTES', runId, notes })}
+            />
           </div>
         </aside>
       </div>
