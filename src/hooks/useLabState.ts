@@ -21,6 +21,8 @@ export type LabAction =
   | { type: 'SET_API_KEY'; provider: Provider; value: string }
   | { type: 'RUN_START' }
   | { type: 'RUN_COMPLETE'; run: Run }
+  | { type: 'SET_SCORE'; runId: string; panelId: string; score: 1 | 2 | 3 | 4 | 5 | null }
+  | { type: 'SET_NOTES'; runId: string; notes: string }
 
 function makePanel(modelId: ModelId = DEFAULT_MODEL_ID): PanelConfig {
   return {
@@ -76,6 +78,40 @@ function labReducer(state: LabState, action: LabAction): LabState {
         runs: [action.run, ...state.runs],
       }
     }
+    case 'SET_SCORE': {
+      const updatedRuns = state.runs.map(run =>
+        run.id !== action.runId
+          ? run
+          : {
+              ...run,
+              panels: run.panels.map(p =>
+                p.panelId !== action.panelId ? p : { ...p, score: action.score }
+              ),
+            }
+      )
+      // If this score update targets the most-recent run, re-sync panelResults
+      // so the live Panel display reflects the new score immediately.
+      // Older runs do not affect the live grid, so panelResults stays untouched.
+      const isLatestRun = state.runs[0]?.id === action.runId
+      if (!isLatestRun) {
+        return { ...state, runs: updatedRuns }
+      }
+      const latestRun = updatedRuns[0]
+      const panelResults: Record<string, PanelResult> = {}
+      for (const p of latestRun.panels) {
+        panelResults[p.panelId] = p
+      }
+      return { ...state, runs: updatedRuns, panelResults }
+    }
+
+    case 'SET_NOTES':
+      return {
+        ...state,
+        runs: state.runs.map(run =>
+          run.id !== action.runId ? run : { ...run, notes: action.notes }
+        ),
+      }
+
     default:
       return state
   }
