@@ -103,6 +103,12 @@ Plans:
 3. User can click a copy button on any panel to copy its response text to the clipboard in a single click; the button is present on every panel regardless of how many panels exist.
 4. User can click Export to download a JSON file; the file contains an array of all session runs, each with shared inputs (system prompt, user message, temperature, notes, timestamp) and a `panels` array (one object per panel with model, provider, response text, latency ms, input tokens, output tokens, score); scores that have not been set are serialized as `null`, not omitted.
 
+**Plans:** 2 plans
+
+Plans:
+- [ ] 05-01-PLAN.md — State layer: SET_SCORE + SET_NOTES reducer actions and src/lib/exportRuns.ts utility
+- [ ] 05-02-PLAN.md — UI layer: score buttons + copy button in Panel.tsx, notes textarea in HistoryItem.tsx, Export button + dispatch wiring in App.tsx (with human verification)
+
 ---
 
 ### Phase 6 — Polish + Table Stakes
@@ -120,6 +126,34 @@ Plans:
 
 ---
 
+### Phase 7 — UX Overhaul
+
+**Goal:** An engineer opening PromptLab for the first time sees the comparison surface immediately — not a wall of textareas and API key fields — and can focus, configure, and compare results without the UI getting in the way.
+
+**Dependencies:** Phase 6
+
+**Requirements:** (UX — no new requirement IDs; improvements to existing delivered requirements)
+
+**Success Criteria:**
+1. System prompt is collapsed by default; user can expand it with one click; collapse state persists across runs in the session.
+2. API keys are accessible via a header popover (🔑 icon) and are not visible in the main layout unless the popover is open; key entry and saving behavior is unchanged.
+3. Response panels use free-height layout (no `max-h-64` cap); the page scrolls naturally; all response text is visible without a secondary scroll area inside each panel.
+4. History is rendered as a collapsible bottom drawer (not a fixed aside); the main content area is full-width when the drawer is closed.
+5. Each model selector shows a provider color badge (purple = Anthropic, green = OpenAI, blue = Google) so users can distinguish panels at a glance.
+6. Token count and latency chips appear in the panel header (alongside the model selector), not below the response body.
+7. A diff/highlight toggle is available when 2+ panels have responses; toggling it visually marks text present in one panel but not others.
+8. Each panel has a prominent copy-to-clipboard button visible after a response is received.
+9. A focused full-width view is available (click to expand a single panel); pressing Escape or clicking outside returns to grid view.
+10. The temperature slider is compact and inline with the user message row (not a separate section).
+11. The Run button is visually inline with the user message input row.
+
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd:plan-phase 7 to break down)
+
+---
+
 ## Progress
 
 | Phase | Name | Requirements | Status |
@@ -130,6 +164,7 @@ Plans:
 | 4 | History Panel | HIST-01, HIST-02, HIST-03, HIST-04 | Complete |
 | 5 | Evaluation + Export | EVAL-01, EVAL-02, EXPO-01, EXPO-02 | Not started |
 | 6 | Polish + Table Stakes | CONF-04, EXEC-02, EXEC-03 | Not started |
+| 7 | UX Overhaul | (UX improvements) | Not started |
 
 **Coverage:** 24/24 v1 requirements mapped. No orphans.
 
@@ -167,4 +202,4 @@ Plans:
 ---
 
 *Roadmap created: 2026-05-12*
-*Last updated: 2026-05-13 — Phase 4 complete (History Panel; HIST-01/02/03/04 delivered)*
+*Last updated: 2026-05-14 — Phase 7 added (UX Overhaul; all 12 improvements confirmed by user)*
