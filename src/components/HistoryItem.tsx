@@ -9,9 +9,10 @@ function truncate(text: string, max = 80): string {
 
 interface HistoryItemProps {
   run: Run
+  onSetNotes: (notes: string) => void
 }
 
-export default function HistoryItem({ run }: HistoryItemProps) {
+export default function HistoryItem({ run, onSetNotes }: HistoryItemProps) {
   const [open, setOpen] = useState(false)
 
   const timeLabel = new Date(run.timestamp).toLocaleTimeString(undefined, {
@@ -93,6 +94,19 @@ export default function HistoryItem({ run }: HistoryItemProps) {
               )}
             </div>
           ))}
+
+          <div>
+            <p className="text-[10px] font-medium text-gray-500 uppercase tracking-wide">
+              Notes
+            </p>
+            <textarea
+              value={run.notes}
+              onChange={e => onSetNotes(e.target.value)}
+              placeholder="Add notes for this run..."
+              className="w-full text-xs text-gray-300 bg-gray-900 border border-gray-800 rounded p-1.5 resize-y mt-1 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              rows={2}
+            />
+          </div>
         </div>
       )}
     </div>
