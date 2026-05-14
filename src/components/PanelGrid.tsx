@@ -9,9 +9,10 @@ interface Props {
   onAddPanel: () => void
   onRemovePanel: (panelId: string) => void
   onChangeModel: (panelId: string, modelId: ModelId) => void
+  onSetScore: (panelId: string, score: 1 | 2 | 3 | 4 | 5 | null) => void
 }
 
-export default function PanelGrid({ panels, panelResults, isRunning, onAddPanel, onRemovePanel, onChangeModel }: Props) {
+export default function PanelGrid({ panels, panelResults, isRunning, onAddPanel, onRemovePanel, onChangeModel, onSetScore }: Props) {
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -27,6 +28,7 @@ export default function PanelGrid({ panels, panelResults, isRunning, onAddPanel,
               isLoading={isLoading}
               onRemove={() => onRemovePanel(panel.id)}
               onChangeModel={(modelId) => onChangeModel(panel.id, modelId)}
+              onSetScore={(score) => onSetScore(panel.id, score)}
             />
           )
         })}

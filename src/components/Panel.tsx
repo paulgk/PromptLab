@@ -1,6 +1,9 @@
-import { X, Loader2, AlertCircle } from 'lucide-react'
+import { useState } from 'react'
+import { X, Loader2, AlertCircle, Copy, Check } from 'lucide-react'
 import { MODEL_IDS, MODEL_CONFIGS } from '../constants/models'
 import type { PanelConfig, ModelId, PanelResult } from '../types'
+
+const SCORES = [1, 2, 3, 4, 5] as const
 
 interface Props {
   panel: PanelConfig
@@ -9,6 +12,7 @@ interface Props {
   isLoading: boolean
   onRemove: () => void
   onChangeModel: (modelId: ModelId) => void
+  onSetScore: (score: 1 | 2 | 3 | 4 | 5 | null) => void
 }
 
 function errorLabel(errorType: PanelResult['errorType']): string {
@@ -21,7 +25,20 @@ function errorLabel(errorType: PanelResult['errorType']): string {
   }
 }
 
-export default function Panel({ panel, canRemove, result, isLoading, onRemove, onChangeModel }: Props) {
+export default function Panel({ panel, canRemove, result, isLoading, onRemove, onChangeModel, onSetScore }: Props) {
+  const [copied, setCopied] = useState(false)
+
+  async function handleCopy() {
+    if (!result || result.status !== 'success') return
+    try {
+      await navigator.clipboard.writeText(result.responseText)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1500)
+    } catch {
+      // Silent — clipboard API can fail in non-secure contexts; no graceful fallback in v1
+    }
+  }
+
   function renderBody() {
     if (isLoading) {
       return (
@@ -53,8 +70,21 @@ export default function Panel({ panel, canRemove, result, isLoading, onRemove, o
     }
     return (
       <div className="space-y-2">
-        <div className="rounded border border-gray-700/50 bg-gray-800/50 p-3 max-h-64 overflow-y-auto">
-          <p className="text-sm text-gray-100 whitespace-pre-wrap break-words">{result.responseText}</p>
+        <div className="rounded border border-gray-700/50 bg-gray-800/50 p-3 max-h-64 overflow-y-auto relative">
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="absolute top-2 right-2 p-1 rounded text-gray-500 hover:text-gray-200 hover:bg-gray-700/50 transition-colors"
+            aria-label="Copy response"
+            title="Copy response"
+          >
+            {copied ? (
+              <Check className="h-3.5 w-3.5 text-green-400" />
+            ) : (
+              <Copy className="h-3.5 w-3.5" />
+            )}
+          </button>
+          <p className="text-sm text-gray-100 whitespace-pre-wrap break-words pr-7">{result.responseText}</p>
         </div>
         <div className="flex flex-wrap gap-2 text-[10px]">
           <span className="rounded bg-gray-800 px-2 py-0.5 text-gray-300">
@@ -66,6 +96,28 @@ export default function Panel({ panel, canRemove, result, isLoading, onRemove, o
           <span className="rounded bg-gray-800 px-2 py-0.5 text-gray-300">
             out {result.outputTokens}
           </span>
+        </div>
+        <div className="flex items-center gap-1">
+          <span className="text-[10px] text-gray-500 mr-1">Score:</span>
+          {SCORES.map(s => {
+            const selected = result.score === s
+            return (
+              <button
+                key={s}
+                type="button"
+                onClick={() => onSetScore(selected ? null : s)}
+                className={`text-xs w-6 h-6 rounded transition-colors ${
+                  selected
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-gray-800 text-gray-400 hover:text-white hover:bg-gray-700'
+                }`}
+                aria-label={`Score ${s} out of 5`}
+                aria-pressed={selected}
+              >
+                {s}
+              </button>
+            )
+          })}
         </div>
       </div>
     )
