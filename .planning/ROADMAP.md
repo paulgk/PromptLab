@@ -106,8 +106,8 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 05-01-PLAN.md — State layer: SET_SCORE + SET_NOTES reducer actions and src/lib/exportRuns.ts utility
-- [ ] 05-02-PLAN.md — UI layer: score buttons + copy button in Panel.tsx, notes textarea in HistoryItem.tsx, Export button + dispatch wiring in App.tsx (with human verification)
+- [x] 05-01-PLAN.md — State layer: SET_SCORE + SET_NOTES reducer actions and src/lib/exportRuns.ts utility
+- [x] 05-02-PLAN.md — UI layer: score buttons + copy button in Panel.tsx, notes textarea in HistoryItem.tsx, Export button + dispatch wiring in App.tsx (with human verification)
 
 ---
 
@@ -162,7 +162,7 @@ Plans:
 | 2 | Input Surface | CONF-01, CONF-02, CONF-03, CONF-05, CONF-06 | Complete |
 | 3 | API Integration + Response | EXEC-01, EXEC-04, RESP-01, RESP-02, RESP-03, RESP-04 | Complete |
 | 4 | History Panel | HIST-01, HIST-02, HIST-03, HIST-04 | Complete |
-| 5 | Evaluation + Export | EVAL-01, EVAL-02, EXPO-01, EXPO-02 | Not started |
+| 5 | Evaluation + Export | EVAL-01, EVAL-02, EXPO-01, EXPO-02 | Complete |
 | 6 | Polish + Table Stakes | CONF-04, EXEC-02, EXEC-03 | Not started |
 | 7 | UX Overhaul | (UX improvements) | Not started |
 

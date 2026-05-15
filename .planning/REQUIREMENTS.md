@@ -37,13 +37,13 @@
 
 ### Evaluation
 
-- [ ] **EVAL-01**: User can assign an independent numeric score (1–5) to each panel's response after the run completes
-- [ ] **EVAL-02**: User can add optional freeform notes per run (shared across all panels)
+- [x] **EVAL-01**: User can assign an independent numeric score (1–5) to each panel's response after the run completes
+- [x] **EVAL-02**: User can add optional freeform notes per run (shared across all panels)
 
 ### Export
 
-- [ ] **EXPO-01**: User can copy the response text from any panel to the clipboard with one click
-- [ ] **EXPO-02**: User can export the full session as a JSON file; each run captures shared inputs, all panel results (model, response, latency, token counts, score), and notes; null scores are serialized explicitly
+- [x] **EXPO-01**: User can copy the response text from any panel to the clipboard with one click
+- [x] **EXPO-02**: User can export the full session as a JSON file; each run captures shared inputs, all panel results (model, response, latency, token counts, score), and notes; null scores are serialized explicitly
 
 ### Interface
 

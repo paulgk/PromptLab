@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-05-12)
 
 **Core value:** A developer can run the same prompt against any number of LLMs simultaneously, score each response independently, and export the full comparison session as JSON — entirely in the browser.
-**Current focus:** Phase 5 — Evaluation + Export
+**Current focus:** Phase 6 — Polish + Table Stakes
 
 ## Current Phase
 
-Phase: 5 of 6 (Evaluation + Export)
-Plan: 2 of 2 (complete)
-Status: Plan 02 complete; awaiting phase verification
-Last activity: 2026-05-15 - Completed 05-02-PLAN.md (UI: score buttons, copy, notes, export)
+Phase: 6 of 6 (Polish + Table Stakes)
+Plan: 0 of ? (not started)
+Status: Planning needed
+Last activity: 2026-05-15 - Completed Phase 5 (Evaluation + Export); all 4 requirements verified
 
-Progress: ████░░ 67% (4/6 phases complete; 05-01 and 05-02 done)
+Progress: █████░ 83% (5/6 phases complete)
 
 ## Phase History
 
@@ -24,12 +24,12 @@ Progress: ████░░ 67% (4/6 phases complete; 05-01 and 05-02 done)
 | 2 | Input Surface | Complete | 3/3 | 2026-05-13 |
 | 3 | API Integration + Response | Complete | 3/3 | 2026-05-13 |
 | 4 | History Panel | Complete | 1/1 | 2026-05-13 |
-| 5 | Evaluation + Export | In Progress | 2/2 | — |
+| 5 | Evaluation + Export | Complete | 2/2 | 2026-05-15 |
 
 ## Performance Metrics
 
-- Phases completed: 4 / 6
-- Requirements delivered: 17 / 24 (UI-01, UI-02, CONF-01, CONF-02, CONF-03, CONF-05, CONF-06, EXEC-01, EXEC-04, RESP-01, RESP-02, RESP-03, RESP-04, HIST-01, HIST-02, HIST-03, HIST-04)
+- Phases completed: 5 / 6
+- Requirements delivered: 21 / 24 (UI-01, UI-02, CONF-01, CONF-02, CONF-03, CONF-05, CONF-06, EXEC-01, EXEC-04, RESP-01, RESP-02, RESP-03, RESP-04, HIST-01, HIST-02, HIST-03, HIST-04, EVAL-01, EVAL-02, EXPO-01, EXPO-02)
 - Plans executed: 12
 
 ## Accumulated Context
@@ -109,7 +109,7 @@ Progress: ████░░ 67% (4/6 phases complete; 05-01 and 05-02 done)
 
 ## Session Continuity
 
-Last agent: gsd-execute-plan (05-02)
-Last action: 2026-05-15 — Completed 05-02-PLAN.md; score buttons, copy button, notes textarea, Export button wired and human-verified
-Next action: Phase 5 goal verification (gsd-verifier)
+Last agent: gsd-execute-phase (05)
+Last action: 2026-05-15 — Phase 5 complete; 05-VERIFICATION.md created; ROADMAP, STATE, REQUIREMENTS updated
+Next action: Plan Phase 6 (Polish + Table Stakes: temperature slider, keyboard shortcut, Clear button)
 Resume file: None
