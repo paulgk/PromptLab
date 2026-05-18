@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { X, Loader2, AlertCircle, Copy, Check } from 'lucide-react'
+import { X, Loader2, AlertCircle, Copy, Check, Maximize2 } from 'lucide-react'
 import { MODEL_IDS, MODEL_CONFIGS, PROVIDER_BADGE } from '../constants/models'
 import type { PanelConfig, ModelId, PanelResult } from '../types'
 
@@ -14,6 +14,7 @@ interface Props {
   onChangeModel: (modelId: ModelId) => void
   onSetScore: (score: 1 | 2 | 3 | 4 | 5 | null) => void
   uniqueWords?: Set<string>
+  onExpand?: () => void
 }
 
 function errorLabel(errorType: PanelResult['errorType']): string {
@@ -42,7 +43,7 @@ function renderHighlighted(text: string, unique: Set<string>) {
   })
 }
 
-export default function Panel({ panel, canRemove, result, isLoading, onRemove, onChangeModel, onSetScore, uniqueWords }: Props) {
+export default function Panel({ panel, canRemove, result, isLoading, onRemove, onChangeModel, onSetScore, uniqueWords, onExpand }: Props) {
   const [copied, setCopied] = useState(false)
 
   async function handleCopy() {
@@ -154,6 +155,17 @@ export default function Panel({ panel, canRemove, result, isLoading, onRemove, o
             >
               {copied ? <Check className="h-3.5 w-3.5 text-green-400" /> : <Copy className="h-3.5 w-3.5" />}
             </button>
+            {onExpand && (
+              <button
+                type="button"
+                onClick={onExpand}
+                className="p-1 rounded text-gray-500 hover:text-gray-200 hover:bg-gray-700/50 transition-colors"
+                aria-label="Expand panel"
+                title="Expand panel"
+              >
+                <Maximize2 className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
         )}
 
