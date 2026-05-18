@@ -124,6 +124,11 @@ Plans:
 2. Clicking the Clear button resets the system prompt, user message, and temperature fields to their initial empty/default state without a page reload; panel configuration (model selections, panel count) is preserved.
 3. A temperature slider (0.0–1.0, step 0.1) is visible in the input surface; its current value is displayed alongside the slider; the value is included in every API call on the next Run — changing temperature between runs produces observably different responses.
 
+**Plans:** 1 plan
+
+Plans:
+- [ ] 06-01-PLAN.md — Temperature slider, Cmd/Ctrl+Enter shortcut, and Clear button
+
 ---
 
 ### Phase 7 — UX Overhaul
