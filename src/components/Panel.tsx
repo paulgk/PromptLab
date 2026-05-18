@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { X, Loader2, AlertCircle, Copy, Check } from 'lucide-react'
-import { MODEL_IDS, MODEL_CONFIGS } from '../constants/models'
+import { MODEL_IDS, MODEL_CONFIGS, PROVIDER_BADGE } from '../constants/models'
 import type { PanelConfig, ModelId, PanelResult } from '../types'
 
 const SCORES = [1, 2, 3, 4, 5] as const
@@ -70,32 +70,8 @@ export default function Panel({ panel, canRemove, result, isLoading, onRemove, o
     }
     return (
       <div className="space-y-2">
-        <div className="rounded border border-gray-700/50 bg-gray-800/50 p-3 max-h-64 overflow-y-auto relative">
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="absolute top-2 right-2 p-1 rounded text-gray-500 hover:text-gray-200 hover:bg-gray-700/50 transition-colors"
-            aria-label="Copy response"
-            title="Copy response"
-          >
-            {copied ? (
-              <Check className="h-3.5 w-3.5 text-green-400" />
-            ) : (
-              <Copy className="h-3.5 w-3.5" />
-            )}
-          </button>
-          <p className="text-sm text-gray-100 whitespace-pre-wrap break-words pr-7">{result.responseText}</p>
-        </div>
-        <div className="flex flex-wrap gap-2 text-[10px]">
-          <span className="rounded bg-gray-800 px-2 py-0.5 text-gray-300">
-            {result.latencyMs} ms
-          </span>
-          <span className="rounded bg-gray-800 px-2 py-0.5 text-gray-300">
-            in {result.inputTokens}
-          </span>
-          <span className="rounded bg-gray-800 px-2 py-0.5 text-gray-300">
-            out {result.outputTokens}
-          </span>
+        <div className="rounded border border-gray-700/50 bg-gray-800/50 p-3">
+          <p className="text-sm text-gray-100 whitespace-pre-wrap break-words">{result.responseText}</p>
         </div>
         <div className="flex items-center gap-1">
           <span className="text-[10px] text-gray-500 mr-1">Score:</span>
@@ -125,21 +101,47 @@ export default function Panel({ panel, canRemove, result, isLoading, onRemove, o
 
   return (
     <div className="rounded-lg border border-gray-800 bg-gray-900 p-4 space-y-3">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center gap-2 flex-wrap">
+        {/* Provider badge */}
+        <span className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium ${PROVIDER_BADGE[panel.provider].className}`}>
+          {PROVIDER_BADGE[panel.provider].label}
+        </span>
+
+        {/* Model selector */}
         <select
           value={panel.modelId}
           onChange={e => onChangeModel(e.target.value as ModelId)}
-          className="flex-1 rounded-md bg-gray-800 border border-gray-700 text-gray-100 text-sm px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="flex-1 min-w-0 rounded-md bg-gray-800 border border-gray-700 text-gray-100 text-sm px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-blue-500"
         >
           {MODEL_IDS.map(id => (
             <option key={id} value={id}>{MODEL_CONFIGS[id].label}</option>
           ))}
         </select>
+
+        {/* Chips + copy button — only when success result */}
+        {result?.status === 'success' && (
+          <div className="flex items-center gap-1.5 shrink-0">
+            <span className="rounded bg-gray-800 px-2 py-0.5 text-[10px] text-gray-300">{result.latencyMs} ms</span>
+            <span className="rounded bg-gray-800 px-2 py-0.5 text-[10px] text-gray-300">in {result.inputTokens}</span>
+            <span className="rounded bg-gray-800 px-2 py-0.5 text-[10px] text-gray-300">out {result.outputTokens}</span>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="p-1 rounded text-gray-500 hover:text-gray-200 hover:bg-gray-700/50 transition-colors"
+              aria-label="Copy response"
+              title="Copy response"
+            >
+              {copied ? <Check className="h-3.5 w-3.5 text-green-400" /> : <Copy className="h-3.5 w-3.5" />}
+            </button>
+          </div>
+        )}
+
+        {/* Remove button */}
         {canRemove && (
           <button
             type="button"
             onClick={onRemove}
-            className="ml-2 p-1.5 text-gray-500 hover:text-gray-300 transition-colors"
+            className="ml-auto p-1 rounded text-gray-500 hover:text-gray-300 transition-colors shrink-0"
             aria-label="Remove panel"
           >
             <X className="h-4 w-4" />
