@@ -1,3 +1,6 @@
+import { useState, useEffect } from 'react'
+import { ChevronRight } from 'lucide-react'
+
 interface Props {
   systemPrompt: string
   userMessage: string
@@ -7,6 +10,8 @@ interface Props {
   onTemperatureChange: (v: number) => void
 }
 
+const STORAGE_KEY = 'promptlab.systemPromptOpen'
+
 export default function SharedInputs({
   systemPrompt,
   userMessage,
@@ -15,18 +20,43 @@ export default function SharedInputs({
   onUserMessageChange,
   onTemperatureChange,
 }: Props) {
+  const [systemOpen, setSystemOpen] = useState<boolean>(() => {
+    return sessionStorage.getItem(STORAGE_KEY) === 'true'
+  })
+
+  useEffect(() => {
+    sessionStorage.setItem(STORAGE_KEY, String(systemOpen))
+  }, [systemOpen])
+
   return (
     <div className="space-y-3">
+      {/* System Prompt — collapsible */}
       <div>
-        <label className="block text-xs font-medium text-gray-400 mb-1">System Prompt</label>
-        <textarea
-          value={systemPrompt}
-          onChange={e => onSystemPromptChange(e.target.value)}
-          rows={4}
-          placeholder="You are a helpful assistant..."
-          className="w-full resize-y rounded-md bg-gray-900 border border-gray-700 text-gray-100 placeholder-gray-600 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
-        />
+        <button
+          type="button"
+          onClick={() => setSystemOpen(o => !o)}
+          aria-expanded={systemOpen}
+          aria-controls="system-prompt-textarea"
+          className="flex items-center gap-1 text-xs font-medium text-gray-400 hover:text-gray-200 transition-colors"
+        >
+          <ChevronRight
+            className={`h-3.5 w-3.5 transition-transform duration-150 ${systemOpen ? 'rotate-90' : ''}`}
+          />
+          System Prompt
+        </button>
+        {systemOpen && (
+          <textarea
+            id="system-prompt-textarea"
+            value={systemPrompt}
+            onChange={e => onSystemPromptChange(e.target.value)}
+            rows={4}
+            placeholder="You are a helpful assistant..."
+            className="mt-1 w-full resize-y rounded-md bg-gray-900 border border-gray-700 text-gray-100 placeholder-gray-600 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+          />
+        )}
       </div>
+
+      {/* User Message + inline temperature */}
       <div>
         <label className="block text-xs font-medium text-gray-400 mb-1">User Message</label>
         <textarea
@@ -36,22 +66,20 @@ export default function SharedInputs({
           placeholder="Enter your prompt..."
           className="w-full resize-y rounded-md bg-gray-900 border border-gray-700 text-gray-100 placeholder-gray-600 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
         />
-      </div>
-      <div className="flex items-center gap-3">
-        <label className="text-xs font-medium text-gray-400 shrink-0">Temperature</label>
-        <input
-          type="range"
-          min={0}
-          max={1}
-          step={0.1}
-          value={temperature}
-          onChange={e => onTemperatureChange(parseFloat(e.target.value))}
-          className="flex-1 accent-blue-500"
-          aria-label="Temperature"
-        />
-        <span className="text-xs text-gray-400 w-6 text-right tabular-nums">
-          {temperature.toFixed(1)}
-        </span>
+        <div className="flex items-center gap-2 mt-2">
+          <label className="text-xs font-medium text-gray-400 shrink-0">Temp</label>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.1}
+            value={temperature}
+            onChange={e => onTemperatureChange(parseFloat(e.target.value))}
+            className="w-32 accent-blue-500"
+            aria-label="Temperature"
+          />
+          <span className="text-xs text-gray-400 tabular-nums w-6 text-right">{temperature.toFixed(1)}</span>
+        </div>
       </div>
     </div>
   )
