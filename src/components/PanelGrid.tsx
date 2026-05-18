@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Plus, GitCompare } from 'lucide-react'
 import Panel from './Panel'
+import PanelFocusOverlay from './PanelFocusOverlay'
 import type { PanelConfig, ModelId, PanelResult } from '../types'
 import { computeUniqueWords } from '../lib/computeDiff'
 
@@ -16,10 +17,16 @@ interface Props {
 
 export default function PanelGrid({ panels, panelResults, isRunning, onAddPanel, onRemovePanel, onChangeModel, onSetScore }: Props) {
   const [diffMode, setDiffMode] = useState(false)
+  const [focusedPanelId, setFocusedPanelId] = useState<string | null>(null)
 
   useEffect(() => {
     if (isRunning) setDiffMode(false)
   }, [isRunning])
+
+  const focusedResult =
+    focusedPanelId != null && panelResults[focusedPanelId]?.status === 'success'
+      ? panelResults[focusedPanelId]
+      : null
 
   const successPanels = panels.filter(p => panelResults[p.id]?.status === 'success')
   const diffAvailable = successPanels.length >= 2
@@ -48,6 +55,7 @@ export default function PanelGrid({ panels, panelResults, isRunning, onAddPanel,
               onChangeModel={(modelId) => onChangeModel(panel.id, modelId)}
               onSetScore={(score) => onSetScore(panel.id, score)}
               uniqueWords={uniqueWordsByPanel[panel.id]}
+              onExpand={() => setFocusedPanelId(panel.id)}
             />
           )
         })}
@@ -75,6 +83,12 @@ export default function PanelGrid({ panels, panelResults, isRunning, onAddPanel,
           Add Panel
         </button>
       </div>
+      {focusedResult && (
+        <PanelFocusOverlay
+          result={focusedResult}
+          onClose={() => setFocusedPanelId(null)}
+        />
+      )}
     </div>
   )
 }
