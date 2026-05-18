@@ -10,9 +10,9 @@ See: .planning/PROJECT.md (updated 2026-05-12)
 ## Current Phase
 
 Phase: 7 of 7 (UX Overhaul) — In progress
-Plan: 3 of N (complete)
-Status: In progress — Plans 07-01, 07-03 complete
-Last activity: 2026-05-18 - Completed 07-03 (Collapsible System Prompt + Inline Temp): SharedInputs rewritten with sessionStorage-persistent collapse state and compact w-32 inline temperature slider
+Plan: 4 of N (complete)
+Status: In progress — Plans 07-01, 07-02, 07-03, 07-04 complete
+Last activity: 2026-05-18 - Completed 07-04 (API Keys Header Popover): ApiKeyPopover component created, vite-env.d.ts augmented for popover JSX types, App.tsx header rebuilt as flex justify-between with popover button
 
 Progress: ██████░ 86% (6/7 phases complete; Phase 7 in progress)
 
@@ -89,6 +89,8 @@ Progress: ██████░ 86% (6/7 phases complete; Phase 7 in progress)
 | PROVIDER_BADGE stored in models.ts (not Panel.tsx) | Any future component (diff view, focused view) can import provider colors from one source without touching Panel |
 | flex-wrap on Panel header row; min-w-0 on select | Handles narrow panels in 3-column xl grid (~350px); prevents model name overflow in flex item |
 | Panel chips + copy button conditional on result?.status === 'success' | No empty placeholder space during loading or error states; header stays compact |
+| Native popover API (popover=auto + popovertarget) for API key overlay | Zero JS, browser top-layer rendering avoids z-index wars with HistoryDrawer; light-dismiss built-in |
+| vite-env.d.ts requires import 'react' for declare module augmentation | Without the import the file is ambient and declare module creates a new module instead of merging |
 
 ### Critical Pitfalls (from research + Phase 1 execution)
 
@@ -120,7 +122,7 @@ Progress: ██████░ 86% (6/7 phases complete; Phase 7 in progress)
 
 ## Session Continuity
 
-Last agent: gsd-execute-phase (07-02)
-Last action: 2026-05-18 — 07-02 complete; PROVIDER_BADGE added to models.ts, Panel.tsx header rebuilt; 07-02-SUMMARY.md created; STATE.md updated
-Next action: Phase 7 remaining plans (04, 05, 06...)
+Last agent: gsd-execute-phase (07-04)
+Last action: 2026-05-18 — 07-04 complete; ApiKeyPopover created, vite-env.d.ts augmented, App.tsx header updated; 07-04-SUMMARY.md created; STATE.md updated
+Next action: Phase 7 remaining plans (05, 06...)
 Resume file: None
