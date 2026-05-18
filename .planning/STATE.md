@@ -9,12 +9,12 @@ See: .planning/PROJECT.md (updated 2026-05-12)
 
 ## Current Phase
 
-Phase: 7 of 7 (UX Overhaul) — In progress
-Plan: 5 of N (complete)
-Status: In progress — Plans 07-01, 07-02, 07-03, 07-04, 07-05 complete
-Last activity: 2026-05-18 - Completed 07-05 (Diff/Highlight Mode): computeUniqueWords in computeDiff.ts, Panel yellow highlights, PanelGrid GitCompare toggle
+Phase: 7 of 7 (UX Overhaul) — Complete
+Plan: 6 of 6 (complete)
+Status: Complete — verification passed (11/11 must-haves confirmed)
+Last activity: 2026-05-18 - Completed Phase 7 (UX Overhaul): all 6 plans executed, all 11 SC verified; HistoryDrawer, ApiKeyPopover, PanelFocusOverlay, diff mode, provider badges, collapsible system prompt
 
-Progress: ██████░ 86% (6/7 phases complete; Phase 7 in progress)
+Progress: ███████ 100% (7/7 phases complete)
 
 ## Phase History
 
@@ -26,13 +26,13 @@ Progress: ██████░ 86% (6/7 phases complete; Phase 7 in progress)
 | 4 | History Panel | Complete | 1/1 | 2026-05-13 |
 | 5 | Evaluation + Export | Complete | 2/2 | 2026-05-15 |
 | 6 | Polish + Table Stakes | Complete | 1/1 | 2026-05-18 |
-| 7 | UX Overhaul | In progress | 1/N | — |
+| 7 | UX Overhaul | Complete | 6/6 | 2026-05-18 |
 
 ## Performance Metrics
 
-- Phases completed: 6 / 6
+- Phases completed: 7 / 7
 - Requirements delivered: 24 / 24 (UI-01, UI-02, CONF-01, CONF-02, CONF-03, CONF-04, CONF-05, CONF-06, EXEC-01, EXEC-02, EXEC-03, EXEC-04, RESP-01, RESP-02, RESP-03, RESP-04, HIST-01, HIST-02, HIST-03, HIST-04, EVAL-01, EVAL-02, EXPO-01, EXPO-02)
-- Plans executed: 13
+- Plans executed: 19
 
 ## Accumulated Context
 
@@ -124,7 +124,7 @@ Progress: ██████░ 86% (6/7 phases complete; Phase 7 in progress)
 
 ## Session Continuity
 
-Last agent: gsd-execute-phase (07-05)
-Last action: 2026-05-18 — 07-05 complete; computeDiff.ts created, Panel.tsx highlights added, PanelGrid diff toggle added; 07-05-SUMMARY.md created; STATE.md updated
-Next action: Phase 7 remaining plans (06...)
+Last agent: gsd-execute-phase (07)
+Last action: 2026-05-18 — Phase 7 complete; all 6 plans executed; verification passed 11/11; STATE.md and ROADMAP.md updated
+Next action: Milestone complete — all 7 phases done
 Resume file: None

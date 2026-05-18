@@ -155,12 +155,14 @@ Plans:
 **Plans:** 6 plans
 
 Plans:
-- [ ] 07-01-PLAN.md — App layout restructure: free-height panels + collapsible history bottom drawer + inline Run row
-- [ ] 07-02-PLAN.md — Panel header overhaul: provider color badge + token/latency chips + copy button; remove max-h-64 cap
-- [ ] 07-03-PLAN.md — SharedInputs: collapsible session-persistent system prompt + compact inline temperature slider
-- [ ] 07-04-PLAN.md — API keys header popover (native popover) replacing the main-layout key fields
-- [ ] 07-05-PLAN.md — Diff/highlight mode: word-set exclusion + PanelGrid toggle + Panel highlighting
-- [ ] 07-06-PLAN.md — Focused full-width panel overlay with Escape / outside-click dismissal
+- [x] 07-01-PLAN.md — App layout restructure: free-height panels + collapsible history bottom drawer + inline Run row
+- [x] 07-02-PLAN.md — Panel header overhaul: provider color badge + token/latency chips + copy button; remove max-h-64 cap
+- [x] 07-03-PLAN.md — SharedInputs: collapsible session-persistent system prompt + compact inline temperature slider
+- [x] 07-04-PLAN.md — API keys header popover (native popover) replacing the main-layout key fields
+- [x] 07-05-PLAN.md — Diff/highlight mode: word-set exclusion + PanelGrid toggle + Panel highlighting
+- [x] 07-06-PLAN.md — Focused full-width panel overlay with Escape / outside-click dismissal
+
+*Last updated: 2026-05-18 — Phase 7 complete; all 11 SC verified*
 
 ---
 
