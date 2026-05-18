@@ -8,6 +8,7 @@ import HistoryDrawer from './components/HistoryDrawer'
 import { callProvider } from './lib/api'
 import { exportRuns } from './lib/exportRuns'
 import { RotateCcw, Sun, Moon } from 'lucide-react'
+import TipsBar from './components/TipsBar'
 import type { Run } from './types'
 
 function useDarkMode() {
@@ -36,6 +37,8 @@ function App() {
 
   const requiredProviders = new Set(state.panels.map(p => p.provider))
   const allKeysPresent = [...requiredProviders].every(p => state.apiKeys[p].trim().length > 0)
+  const missingKeys = !allKeysPresent
+  const missingMessage = state.userMessage.trim().length === 0
   const canRun =
     state.userMessage.trim().length > 0 &&
     state.panels.length > 0 &&
@@ -112,6 +115,12 @@ function App() {
             onSystemPromptChange={v => dispatch({ type: 'SET_SYSTEM_PROMPT', value: v })}
             onUserMessageChange={v => dispatch({ type: 'SET_USER_MESSAGE', value: v })}
             onTemperatureChange={v => dispatch({ type: 'SET_TEMPERATURE', value: v })}
+          />
+
+          <TipsBar
+            missingKeys={missingKeys}
+            missingMessage={missingMessage}
+            hasRuns={state.runs.length > 0}
           />
 
           <div className="flex items-center gap-2">

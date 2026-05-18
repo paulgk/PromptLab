@@ -58,7 +58,7 @@ App  (owns all session state)
 └── DarkModeToggle
 ```
 
-**`Run` record state shape:**
+**`Run`**** record state shape:**
 
 ```typescript
 interface Run {
@@ -86,13 +86,13 @@ interface Run {
 
 ## Top Pitfalls to Avoid
 
-1. **`vite-plugin-node-polyfills` missing at project init** — the SDK uses `node:crypto` and related builtins; Vite silently externalizes them, causing runtime crashes on the first API call; install and configure the plugin before writing any SDK code
+1. **`vite-plugin-node-polyfills`**** missing at project init** — the SDK uses `node:crypto` and related builtins; Vite silently externalizes them, causing runtime crashes on the first API call; install and configure the plugin before writing any SDK code
 
-2. **`dangerouslyAllowBrowser: true` omitted** — the SDK throws a hard runtime error in browser environments without this flag; instantiate the client in a factory function (`createClient(apiKey)`) that sets this flag, never at module scope
+2. **`dangerouslyAllowBrowser: true`**** omitted** — the SDK throws a hard runtime error in browser environments without this flag; instantiate the client in a factory function (`createClient(apiKey)`) that sets this flag, never at module scope
 
-3. **API key in `.env` / `VITE_ANTHROPIC_API_KEY`** — Vite statically inlines `VITE_` prefixed vars into the bundle; a key stored this way ships in the public Vercel build and is trivially extractable; the key must only ever enter the app through the user-facing input field into React state
+3. **API key in ****`.env`**** / ****`VITE_ANTHROPIC_API_KEY`** — Vite statically inlines `VITE_` prefixed vars into the bundle; a key stored this way ships in the public Vercel build and is trivially extractable; the key must only ever enter the app through the user-facing input field into React state
 
-4. **Tailwind dark mode set to `'media'` instead of `'class'`** — the default Tailwind v3 dark mode strategy responds to OS preference, not a DOM class toggle; set `darkMode: 'class'` in `tailwind.config.js` at init or the dark mode toggle will have zero visual effect with no error
+4. **Tailwind dark mode set to ****`'media'`**** instead of ****`'class'`** — the default Tailwind v3 dark mode strategy responds to OS preference, not a DOM class toggle; set `darkMode: 'class'` in `tailwind.config.js` at init or the dark mode toggle will have zero visual effect with no error
 
 5. **Generic error catch with no error type differentiation** — the SDK exposes `AuthenticationError`, `RateLimitError`, `APIConnectionError`, and `APIStatusError`; a single `catch (err) { setError(err.message) }` produces useless messages; build the error classifier at first API integration, not as a retrofit
 
@@ -103,7 +103,7 @@ interface Run {
 Phases derived from dependency order — each phase produces a working, runnable state:
 
 | Phase | Name | Delivers | Key Risk |
-|-------|------|----------|----------|
+| --- | --- | --- | --- |
 | 1 | Shell + Infrastructure | Vite + React + TS + Tailwind scaffold; dark mode wired; two-column layout skeleton; `Run` type defined; `vite-plugin-node-polyfills` configured | Tailwind dark mode strategy wrong; polyfills missing |
 | 2 | Input Surface | `ApiKeyBanner`, `ModelSelector`, `SystemPromptField`, `UserMessageField`, `RunButton` (stub); all wired to state; no async logic | No blockers; pure controlled components |
 | 3 | API Integration + Response | Anthropic SDK connected; `useRun` logic; `ResponsePanel` + `RunMetadata`; error display with typed error classifier; loading states | `dangerouslyAllowBrowser` miss; `max_tokens` omitted; Node polyfill gaps surface here |
@@ -119,11 +119,11 @@ The following should be resolved before or during implementation — they are no
 
 1. **Tailwind v4 GA status** — if v4 reached stable release after August 2025, the PostCSS setup documented in STACK.md may be superseded by `@tailwindcss/vite`; verify before scaffolding
 
-2. **`@anthropic-ai/sdk` streaming in the browser** — confirm `client.messages.stream()` works with browser fetch (the SDK ships separate browser/node entry points; verify Vite picks up the browser export before committing to streaming in Phase 6)
+2. **`@anthropic-ai/sdk`**** streaming in the browser** — confirm `client.messages.stream()` works with browser fetch (the SDK ships separate browser/node entry points; verify Vite picks up the browser export before committing to streaming in Phase 6)
 
 3. **Canonical model IDs** — `claude-sonnet-4-5` and `claude-haiku-4-5` are specified in PROJECT.md; verify these are current GA identifiers in the Anthropic API before wiring them into the model selector (model naming has changed between preview and GA historically)
 
-4. **`max_tokens` as a UI control** — PITFALLS.md flags that low `max_tokens` silently truncates responses and `stop_reason: 'max_tokens'` is confusable with a complete response; decide at Phase 3 whether to expose this as a configurable field or hardcode a generous default (4096) with a visible `stop_reason` indicator
+4. **`max_tokens`**** as a UI control** — PITFALLS.md flags that low `max_tokens` silently truncates responses and `stop_reason: 'max_tokens'` is confusable with a complete response; decide at Phase 3 whether to expose this as a configurable field or hardcode a generous default (4096) with a visible `stop_reason` indicator
 
 5. **Streaming vs. non-streaming for v1** — ARCHITECTURE.md recommends non-streaming `messages.create()` for v1 to reduce complexity; FEATURES.md lists streaming as an anti-feature for v1; confirm this decision is final before Phase 3 to avoid partial streaming infrastructure that complicates the stale closure problem
 
@@ -132,7 +132,7 @@ The following should be resolved before or during implementation — they are no
 ## Confidence Assessment
 
 | Area | Confidence | Notes |
-|------|------------|-------|
+| --- | --- | --- |
 | Stack | HIGH | React 18 + Vite 5 + Tailwind v3 combination is settled; `dangerouslyAllowBrowser` pattern well-documented; verify version numbers at scaffold time |
 | Features / Table Stakes | HIGH | Based on well-documented, widely-used tools (OpenAI Playground, Anthropic Console, LangSmith); table stakes gaps are low-risk additions |
 | Architecture | HIGH | Single-screen app with no routing; data flow is straightforward; `Run` record shape is fully specified with clear mutability rules |
