@@ -1,6 +1,8 @@
-import { Plus } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { Plus, GitCompare } from 'lucide-react'
 import Panel from './Panel'
 import type { PanelConfig, ModelId, PanelResult } from '../types'
+import { computeUniqueWords } from '../lib/computeDiff'
 
 interface Props {
   panels: PanelConfig[]
@@ -13,6 +15,22 @@ interface Props {
 }
 
 export default function PanelGrid({ panels, panelResults, isRunning, onAddPanel, onRemovePanel, onChangeModel, onSetScore }: Props) {
+  const [diffMode, setDiffMode] = useState(false)
+
+  useEffect(() => {
+    if (isRunning) setDiffMode(false)
+  }, [isRunning])
+
+  const successPanels = panels.filter(p => panelResults[p.id]?.status === 'success')
+  const diffAvailable = successPanels.length >= 2
+
+  const panelTexts: Record<string, string> = {}
+  for (const p of successPanels) {
+    const r = panelResults[p.id]
+    if (r && r.status === 'success') panelTexts[p.id] = r.responseText
+  }
+  const uniqueWordsByPanel = diffMode && diffAvailable ? computeUniqueWords(panelTexts) : {}
+
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -29,18 +47,34 @@ export default function PanelGrid({ panels, panelResults, isRunning, onAddPanel,
               onRemove={() => onRemovePanel(panel.id)}
               onChangeModel={(modelId) => onChangeModel(panel.id, modelId)}
               onSetScore={(score) => onSetScore(panel.id, score)}
+              uniqueWords={uniqueWordsByPanel[panel.id]}
             />
           )
         })}
       </div>
-      <button
-        type="button"
-        onClick={onAddPanel}
-        className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
-      >
-        <Plus className="h-4 w-4" />
-        Add Panel
-      </button>
+      <div className="flex items-center gap-4">
+        {diffAvailable && (
+          <button
+            type="button"
+            onClick={() => setDiffMode(d => !d)}
+            aria-pressed={diffMode}
+            className={`flex items-center gap-1.5 text-sm transition-colors ${
+              diffMode ? 'text-yellow-300' : 'text-gray-400 hover:text-white'
+            }`}
+          >
+            <GitCompare className="h-4 w-4" />
+            {diffMode ? 'Diff on' : 'Diff'}
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={onAddPanel}
+          className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+        >
+          <Plus className="h-4 w-4" />
+          Add Panel
+        </button>
+      </div>
     </div>
   )
 }
