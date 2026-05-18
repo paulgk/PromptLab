@@ -86,6 +86,9 @@ Progress: ██████░ 86% (6/7 phases complete; Phase 7 in progress)
 | pb-20 on main clears the 44px drawer handle | 80px bottom padding ensures drawer handle never obscures the last content element |
 | sessionStorage for intra-session UI state (not localStorage) | Collapse state lives only in the session; consistent with "no persistence in v1" principle; key 'promptlab.systemPromptOpen' |
 | System prompt collapsed by default (null === 'true' is false) | Engineers see the comparison surface immediately on first load; no special init needed — getItem returns null on first visit |
+| PROVIDER_BADGE stored in models.ts (not Panel.tsx) | Any future component (diff view, focused view) can import provider colors from one source without touching Panel |
+| flex-wrap on Panel header row; min-w-0 on select | Handles narrow panels in 3-column xl grid (~350px); prevents model name overflow in flex item |
+| Panel chips + copy button conditional on result?.status === 'success' | No empty placeholder space during loading or error states; header stays compact |
 
 ### Critical Pitfalls (from research + Phase 1 execution)
 
@@ -117,7 +120,7 @@ Progress: ██████░ 86% (6/7 phases complete; Phase 7 in progress)
 
 ## Session Continuity
 
-Last agent: gsd-execute-phase (07-03)
-Last action: 2026-05-18 — 07-03 complete; SharedInputs.tsx rewritten; 07-03-SUMMARY.md created; STATE.md updated
-Next action: Phase 7 remaining plans (02, 04, 05, 06...)
+Last agent: gsd-execute-phase (07-02)
+Last action: 2026-05-18 — 07-02 complete; PROVIDER_BADGE added to models.ts, Panel.tsx header rebuilt; 07-02-SUMMARY.md created; STATE.md updated
+Next action: Phase 7 remaining plans (04, 05, 06...)
 Resume file: None
