@@ -13,6 +13,7 @@ interface Props {
   onRemove: () => void
   onChangeModel: (modelId: ModelId) => void
   onSetScore: (score: 1 | 2 | 3 | 4 | 5 | null) => void
+  uniqueWords?: Set<string>
 }
 
 function errorLabel(errorType: PanelResult['errorType']): string {
@@ -25,7 +26,23 @@ function errorLabel(errorType: PanelResult['errorType']): string {
   }
 }
 
-export default function Panel({ panel, canRemove, result, isLoading, onRemove, onChangeModel, onSetScore }: Props) {
+function renderHighlighted(text: string, unique: Set<string>) {
+  // Split preserves word tokens as separate entries; non-word runs appear between them.
+  // Example: "Hello, world" → ["", "Hello", ", ", "world", ""]
+  const parts = text.split(/(\b\w+\b)/)
+  return parts.map((part, i) => {
+    if (unique.has(part.toLowerCase())) {
+      return (
+        <mark key={i} className="bg-yellow-500/30 text-yellow-200 rounded-sm px-0.5">
+          {part}
+        </mark>
+      )
+    }
+    return <span key={i}>{part}</span>
+  })
+}
+
+export default function Panel({ panel, canRemove, result, isLoading, onRemove, onChangeModel, onSetScore, uniqueWords }: Props) {
   const [copied, setCopied] = useState(false)
 
   async function handleCopy() {
@@ -71,7 +88,11 @@ export default function Panel({ panel, canRemove, result, isLoading, onRemove, o
     return (
       <div className="space-y-2">
         <div className="rounded border border-gray-700/50 bg-gray-800/50 p-3">
-          <p className="text-sm text-gray-100 whitespace-pre-wrap break-words">{result.responseText}</p>
+          <p className="text-sm text-gray-100 whitespace-pre-wrap break-words">
+            {uniqueWords && uniqueWords.size > 0
+              ? renderHighlighted(result.responseText, uniqueWords)
+              : result.responseText}
+          </p>
         </div>
         <div className="flex items-center gap-1">
           <span className="text-[10px] text-gray-500 mr-1">Score:</span>
