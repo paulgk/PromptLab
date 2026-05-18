@@ -1,10 +1,10 @@
 export type Provider = 'anthropic' | 'openai' | 'google'
 
 export type ModelId =
-  | 'claude-sonnet-4-5'
-  | 'claude-haiku-4-5'
-  | 'gpt-4o'
-  | 'gpt-4o-mini'
+  | 'claude-opus-4-7'
+  | 'claude-sonnet-4-6'
+  | 'gpt-4.1'
+  | 'gpt-4.1-mini'
   | 'gemini-2.5-pro'
   | 'gemini-2.5-flash'
 
