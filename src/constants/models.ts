@@ -20,3 +20,9 @@ export const DEFAULT_MODEL_ID: ModelId = 'claude-sonnet-4-5'
 export function getProvider(modelId: ModelId): Provider {
   return MODEL_CONFIGS[modelId].provider
 }
+
+export const PROVIDER_BADGE: Record<Provider, { label: string; className: string }> = {
+  anthropic: { label: 'Anthropic', className: 'bg-purple-500/20 text-purple-300 border border-purple-500/40' },
+  openai:    { label: 'OpenAI',    className: 'bg-green-500/20 text-green-300 border border-green-500/40' },
+  google:    { label: 'Google',    className: 'bg-blue-500/20 text-blue-300 border border-blue-500/40' },
+}
