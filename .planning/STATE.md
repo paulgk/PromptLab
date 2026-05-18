@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-05-12)
 
 **Core value:** A developer can run the same prompt against any number of LLMs simultaneously, score each response independently, and export the full comparison session as JSON — entirely in the browser.
-**Current focus:** Phase 6 — Polish + Table Stakes
+**Current focus:** Phase 7 — UX Overhaul
 
 ## Current Phase
 
-Phase: 6 of 6 (Polish + Table Stakes)
+Phase: 6 of 7 (Polish + Table Stakes) — Complete
 Plan: 1 of 1 (complete)
-Status: Execution complete — verification pending
-Last activity: 2026-05-18 - Completed Phase 6 plan 01; all 3 features human-verified (CONF-04, EXEC-02, EXEC-03)
+Status: Complete — verification passed
+Last activity: 2026-05-18 - Completed Phase 6 (Polish + Table Stakes); all 3 requirements verified (CONF-04, EXEC-02, EXEC-03)
 
-Progress: ██████ 100% (6/6 phases complete)
+Progress: ██████░ 86% (6/7 phases complete)
 
 ## Phase History
 

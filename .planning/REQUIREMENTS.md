@@ -10,15 +10,15 @@
 - [x] **CONF-01**: User can enter a system prompt in a resizable textarea (shared across all panels)
 - [x] **CONF-02**: User can enter a user message in a resizable textarea (shared across all panels)
 - [x] **CONF-03**: Each panel has an independent model selector spanning Anthropic (Claude Sonnet 4.5, Claude Haiku 4.5), OpenAI (GPT-4o, GPT-4o mini), and Google (Gemini 2.5 Pro, Gemini 2.5 Flash); the app starts with 2 panels
-- [ ] **CONF-04**: User can adjust temperature via a slider (0.0–1.0, applied to all panels)
+- [x] **CONF-04**: User can adjust temperature via a slider (0.0–1.0, applied to all panels)
 - [x] **CONF-05**: User can enter API keys for each provider (Anthropic, OpenAI, Google) in separate fields; each key is stored in React state only with a "Your key lives only in this browser session" notice; only the keys for providers in use are required
 - [x] **CONF-06**: User can add additional model panels at any time; user can remove any panel as long as at least one panel remains; layout adapts in a responsive grid that auto-wraps as panels are added
 
 ### Execution
 
 - [x] **EXEC-01**: User can click Run to send the current system prompt, user message, and temperature to all active panels simultaneously
-- [ ] **EXEC-02**: User can press Cmd+Enter (Mac) / Ctrl+Enter (Windows) as a keyboard shortcut for Run
-- [ ] **EXEC-03**: User can click a Clear button to reset all input fields and start fresh
+- [x] **EXEC-02**: User can press Cmd+Enter (Mac) / Ctrl+Enter (Windows) as a keyboard shortcut for Run
+- [x] **EXEC-03**: User can click a Clear button to reset all input fields and start fresh
 - [x] **EXEC-04**: Each panel shows a loading indicator independently while its API call is in flight; Run is disabled until all active panels have settled
 
 ### Response
@@ -89,12 +89,12 @@
 | CONF-01 | 2 | Pending |
 | CONF-02 | 2 | Pending |
 | CONF-03 | 2 | Pending |
-| CONF-04 | 6 | Pending |
+| CONF-04 | 6 | Complete |
 | CONF-05 | 2 | Pending |
 | CONF-06 | 2 | Pending |
 | EXEC-01 | 3 | Complete |
-| EXEC-02 | 6 | Pending |
-| EXEC-03 | 6 | Pending |
+| EXEC-02 | 6 | Complete |
+| EXEC-03 | 6 | Complete |
 | EXEC-04 | 3 | Complete |
 | RESP-01 | 3 | Complete |
 | RESP-02 | 3 | Complete |

@@ -127,7 +127,7 @@ Plans:
 **Plans:** 1 plan
 
 Plans:
-- [ ] 06-01-PLAN.md — Temperature slider, Cmd/Ctrl+Enter shortcut, and Clear button
+- [x] 06-01-PLAN.md — Temperature slider, Cmd/Ctrl+Enter shortcut, and Clear button
 
 ---
 
@@ -168,7 +168,7 @@ Plans:
 | 3 | API Integration + Response | EXEC-01, EXEC-04, RESP-01, RESP-02, RESP-03, RESP-04 | Complete |
 | 4 | History Panel | HIST-01, HIST-02, HIST-03, HIST-04 | Complete |
 | 5 | Evaluation + Export | EVAL-01, EVAL-02, EXPO-01, EXPO-02 | Complete |
-| 6 | Polish + Table Stakes | CONF-04, EXEC-02, EXEC-03 | Not started |
+| 6 | Polish + Table Stakes | CONF-04, EXEC-02, EXEC-03 | Complete |
 | 7 | UX Overhaul | (UX improvements) | Not started |
 
 **Coverage:** 24/24 v1 requirements mapped. No orphans.
@@ -207,4 +207,4 @@ Plans:
 ---
 
 *Roadmap created: 2026-05-12*
-*Last updated: 2026-05-14 — Phase 7 added (UX Overhaul; all 12 improvements confirmed by user)*
+*Last updated: 2026-05-18 — Phase 6 complete (Polish + Table Stakes: CONF-04, EXEC-02, EXEC-03 delivered)*
