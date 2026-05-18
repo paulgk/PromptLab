@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useLabState } from './hooks/useLabState'
 import SharedInputs from './components/SharedInputs'
 import PanelGrid from './components/PanelGrid'
@@ -7,11 +7,32 @@ import RunButton from './components/RunButton'
 import HistoryDrawer from './components/HistoryDrawer'
 import { callProvider } from './lib/api'
 import { exportRuns } from './lib/exportRuns'
-import { RotateCcw } from 'lucide-react'
+import { RotateCcw, Sun, Moon } from 'lucide-react'
 import type { Run } from './types'
+
+function useDarkMode() {
+  const [dark, setDark] = useState<boolean>(() => {
+    const stored = localStorage.getItem('promptlab.theme')
+    if (stored !== null) return stored === 'dark'
+    return true // default dark
+  })
+
+  useEffect(() => {
+    const html = document.documentElement
+    if (dark) {
+      html.classList.add('dark')
+    } else {
+      html.classList.remove('dark')
+    }
+    localStorage.setItem('promptlab.theme', dark ? 'dark' : 'light')
+  }, [dark])
+
+  return [dark, setDark] as const
+}
 
 function App() {
   const [state, dispatch] = useLabState()
+  const [dark, setDark] = useDarkMode()
 
   const requiredProviders = new Set(state.panels.map(p => p.provider))
   const allKeysPresent = [...requiredProviders].every(p => state.apiKeys[p].trim().length > 0)
@@ -62,13 +83,24 @@ function App() {
   }, [handleRun])
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100">
-      <header className="border-b border-gray-800 px-6 py-4 flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-white">PromptLab</h1>
-        <ApiKeyPopover
-          apiKeys={state.apiKeys}
-          onSetKey={(provider, value) => dispatch({ type: 'SET_API_KEY', provider, value })}
-        />
+    <div className="min-h-screen bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+      <header className="border-b border-gray-200 dark:border-gray-800 px-6 py-4 flex items-center justify-between">
+        <h1 className="text-xl font-semibold text-gray-900 dark:text-white">PromptLab</h1>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setDark(d => !d)}
+            className="flex items-center justify-center rounded-md border border-gray-200 dark:border-gray-700 p-1.5 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white transition-colors"
+            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+          <ApiKeyPopover
+            apiKeys={state.apiKeys}
+            onSetKey={(provider, value) => dispatch({ type: 'SET_API_KEY', provider, value })}
+          />
+        </div>
       </header>
 
       <main className="mx-auto max-w-7xl p-6 pb-20 space-y-4">
@@ -90,7 +122,7 @@ function App() {
               type="button"
               onClick={() => dispatch({ type: 'CLEAR_INPUTS' })}
               disabled={state.isRunning}
-              className="flex items-center gap-1.5 rounded-md border border-gray-700 px-4 py-2.5 text-sm font-semibold text-gray-300 hover:bg-gray-800 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-gray-950 transition-colors"
+              className="flex items-center gap-1.5 rounded-md border border-gray-200 dark:border-gray-700 px-4 py-2.5 text-sm font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-gray-400 dark:focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-950 transition-colors"
               aria-label="Clear input fields"
               title="Clear input fields"
             >
@@ -117,7 +149,6 @@ function App() {
         />
       </main>
 
-      {/* HistoryDrawer is fixed-position; DOM placement after </main> keeps tree clean */}
       <HistoryDrawer
         runs={state.runs}
         onSetNotes={(runId, notes) => dispatch({ type: 'SET_NOTES', runId, notes })}

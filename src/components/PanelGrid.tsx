@@ -67,7 +67,7 @@ export default function PanelGrid({ panels, panelResults, isRunning, onAddPanel,
             onClick={() => setDiffMode(d => !d)}
             aria-pressed={diffMode}
             className={`flex items-center gap-1.5 text-sm transition-colors ${
-              diffMode ? 'text-yellow-300' : 'text-gray-400 hover:text-white'
+              diffMode ? 'text-yellow-600 dark:text-yellow-300' : 'text-gray-400 hover:text-gray-900 dark:hover:text-white'
             }`}
           >
             <GitCompare className="h-4 w-4" />
@@ -77,7 +77,7 @@ export default function PanelGrid({ panels, panelResults, isRunning, onAddPanel,
         <button
           type="button"
           onClick={onAddPanel}
-          className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+          className="flex items-center gap-2 text-sm text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
         >
           <Plus className="h-4 w-4" />
           Add Panel

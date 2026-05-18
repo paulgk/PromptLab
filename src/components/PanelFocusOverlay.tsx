@@ -31,11 +31,11 @@ export default function PanelFocusOverlay({ result, onClose }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-gray-950/90 backdrop-blur-sm flex items-start justify-center p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/60 dark:bg-gray-950/90 backdrop-blur-sm flex items-start justify-center p-6 overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-4xl rounded-lg border border-gray-800 bg-gray-900 p-6 my-6"
+        className="w-full max-w-4xl rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 my-6"
         onClick={e => e.stopPropagation()}
       >
         {/* Header row */}
@@ -43,17 +43,17 @@ export default function PanelFocusOverlay({ result, onClose }: Props) {
           <span className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium ${PROVIDER_BADGE[result.provider].className}`}>
             {PROVIDER_BADGE[result.provider].label}
           </span>
-          <span className="text-sm font-medium text-gray-200">
+          <span className="text-sm font-medium text-gray-800 dark:text-gray-200">
             {MODEL_CONFIGS[result.modelId].label}
           </span>
           <div className="flex-1" />
-          <span className="rounded bg-gray-800 px-2 py-0.5 text-[10px] text-gray-300">{result.latencyMs} ms</span>
-          <span className="rounded bg-gray-800 px-2 py-0.5 text-[10px] text-gray-300">in {result.inputTokens}</span>
-          <span className="rounded bg-gray-800 px-2 py-0.5 text-[10px] text-gray-300">out {result.outputTokens}</span>
+          <span className="rounded bg-gray-100 dark:bg-gray-800 px-2 py-0.5 text-[10px] text-gray-600 dark:text-gray-300">{result.latencyMs} ms</span>
+          <span className="rounded bg-gray-100 dark:bg-gray-800 px-2 py-0.5 text-[10px] text-gray-600 dark:text-gray-300">in {result.inputTokens}</span>
+          <span className="rounded bg-gray-100 dark:bg-gray-800 px-2 py-0.5 text-[10px] text-gray-600 dark:text-gray-300">out {result.outputTokens}</span>
           <button
             type="button"
             onClick={handleCopy}
-            className="p-1 rounded text-gray-500 hover:text-gray-200 hover:bg-gray-700/50 transition-colors"
+            className="p-1 rounded text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors"
             aria-label="Copy response"
             title="Copy response"
           >
@@ -62,7 +62,7 @@ export default function PanelFocusOverlay({ result, onClose }: Props) {
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded text-gray-500 hover:text-gray-200 hover:bg-gray-700/50 transition-colors"
+            className="p-1 rounded text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors"
             aria-label="Close"
             title="Close (Esc)"
           >
@@ -71,8 +71,8 @@ export default function PanelFocusOverlay({ result, onClose }: Props) {
         </div>
 
         {/* Response body */}
-        <div className="rounded border border-gray-700/50 bg-gray-800/50 p-4">
-          <p className="text-sm text-gray-100 whitespace-pre-wrap break-words">{result.responseText}</p>
+        <div className="rounded border border-gray-200 dark:border-gray-700/50 bg-gray-50 dark:bg-gray-800/50 p-4">
+          <p className="text-sm text-gray-900 dark:text-gray-100 whitespace-pre-wrap break-words">{result.responseText}</p>
         </div>
       </div>
     </div>
