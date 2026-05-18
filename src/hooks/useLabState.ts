@@ -5,6 +5,7 @@ import { DEFAULT_MODEL_ID, MODEL_CONFIGS } from '../constants/models'
 export interface LabState {
   systemPrompt: string
   userMessage: string
+  temperature: number
   panels: PanelConfig[]
   apiKeys: ApiKeys
   isRunning: boolean
@@ -15,6 +16,8 @@ export interface LabState {
 export type LabAction =
   | { type: 'SET_SYSTEM_PROMPT'; value: string }
   | { type: 'SET_USER_MESSAGE'; value: string }
+  | { type: 'SET_TEMPERATURE'; value: number }
+  | { type: 'CLEAR_INPUTS' }
   | { type: 'ADD_PANEL' }
   | { type: 'REMOVE_PANEL'; panelId: string }
   | { type: 'SET_PANEL_MODEL'; panelId: string; modelId: ModelId }
@@ -35,6 +38,7 @@ function makePanel(modelId: ModelId = DEFAULT_MODEL_ID): PanelConfig {
 const initialState: LabState = {
   systemPrompt: '',
   userMessage: '',
+  temperature: 0.7,
   panels: [makePanel(), makePanel()],
   apiKeys: { anthropic: '', openai: '', google: '' },
   isRunning: false,
@@ -48,6 +52,10 @@ function labReducer(state: LabState, action: LabAction): LabState {
       return { ...state, systemPrompt: action.value }
     case 'SET_USER_MESSAGE':
       return { ...state, userMessage: action.value }
+    case 'SET_TEMPERATURE':
+      return { ...state, temperature: action.value }
+    case 'CLEAR_INPUTS':
+      return { ...state, systemPrompt: '', userMessage: '', temperature: 0.7 }
     case 'ADD_PANEL':
       return { ...state, panels: [...state.panels, makePanel()] }
     case 'REMOVE_PANEL':

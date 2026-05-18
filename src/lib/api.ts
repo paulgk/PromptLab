@@ -72,6 +72,7 @@ async function callAnthropic(
   systemPrompt: string,
   userMessage: string,
   apiKey: string,
+  temperature: number,
 ): Promise<PanelResult> {
   const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true })
   const start = performance.now()
@@ -79,6 +80,7 @@ async function callAnthropic(
     const msg = await client.messages.create({
       model: panel.modelId,
       max_tokens: MAX_TOKENS,
+      temperature,
       system: systemPrompt || undefined,
       messages: [{ role: 'user', content: userMessage }],
     })
@@ -124,6 +126,7 @@ async function callOpenAI(
   systemPrompt: string,
   userMessage: string,
   apiKey: string,
+  temperature: number,
 ): Promise<PanelResult> {
   const client = new OpenAI({ apiKey, dangerouslyAllowBrowser: true })
   const start = performance.now()
@@ -131,6 +134,7 @@ async function callOpenAI(
     const completion = await client.chat.completions.create({
       model: panel.modelId,
       max_tokens: MAX_TOKENS,
+      temperature,
       messages: [
         ...(systemPrompt ? [{ role: 'system' as const, content: systemPrompt }] : []),
         { role: 'user' as const, content: userMessage },
@@ -177,6 +181,7 @@ async function callGoogle(
   systemPrompt: string,
   userMessage: string,
   apiKey: string,
+  temperature: number,
 ): Promise<PanelResult> {
   const ai = new GoogleGenAI({ apiKey })
   const start = performance.now()
@@ -187,6 +192,7 @@ async function callGoogle(
       config: {
         ...(systemPrompt ? { systemInstruction: systemPrompt } : {}),
         maxOutputTokens: MAX_TOKENS,
+        temperature,
       },
     })
     const latencyMs = Math.round(performance.now() - start)
@@ -232,13 +238,14 @@ export async function callProvider(
   systemPrompt: string,
   userMessage: string,
   apiKeys: ApiKeys,
+  temperature: number,
 ): Promise<PanelResult> {
   switch (panel.provider) {
     case 'anthropic':
-      return callAnthropic(panel, systemPrompt, userMessage, apiKeys.anthropic)
+      return callAnthropic(panel, systemPrompt, userMessage, apiKeys.anthropic, temperature)
     case 'openai':
-      return callOpenAI(panel, systemPrompt, userMessage, apiKeys.openai)
+      return callOpenAI(panel, systemPrompt, userMessage, apiKeys.openai, temperature)
     case 'google':
-      return callGoogle(panel, systemPrompt, userMessage, apiKeys.google)
+      return callGoogle(panel, systemPrompt, userMessage, apiKeys.google, temperature)
   }
 }
