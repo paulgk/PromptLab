@@ -1,3 +1,4 @@
+import { useCallback, useEffect } from 'react'
 import { useLabState } from './hooks/useLabState'
 import SharedInputs from './components/SharedInputs'
 import PanelGrid from './components/PanelGrid'
@@ -6,7 +7,7 @@ import RunButton from './components/RunButton'
 import HistoryPanel from './components/HistoryPanel'
 import { callProvider } from './lib/api'
 import { exportRuns } from './lib/exportRuns'
-import { Download } from 'lucide-react'
+import { Download, RotateCcw } from 'lucide-react'
 import type { Run } from './types'
 
 function App() {
@@ -19,34 +20,46 @@ function App() {
     state.panels.length > 0 &&
     allKeysPresent
 
-  async function handleRun() {
+  const handleRun = useCallback(async () => {
     if (!canRun || state.isRunning) return
 
     // Snapshot inputs at the moment Run was clicked — these go into the Run record
     // so history is immutable even if the user edits prompts afterward.
     const systemPrompt = state.systemPrompt
     const userMessage = state.userMessage
+    const temperature = state.temperature
     const apiKeys = state.apiKeys
     const panelsSnapshot = state.panels
 
     dispatch({ type: 'RUN_START' })
 
     const results = await Promise.all(
-      panelsSnapshot.map(panel => callProvider(panel, systemPrompt, userMessage, apiKeys))
+      panelsSnapshot.map(panel => callProvider(panel, systemPrompt, userMessage, apiKeys, temperature))
     )
 
     const run: Run = {
       id: crypto.randomUUID(),
       systemPrompt,
       userMessage,
-      temperature: 0,
+      temperature,
       timestamp: Date.now(),
       panels: results,
       notes: '',
     }
 
     dispatch({ type: 'RUN_COMPLETE', run })
-  }
+  }, [canRun, state.isRunning, state.systemPrompt, state.userMessage, state.temperature, state.apiKeys, state.panels, dispatch])
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        e.preventDefault()
+        handleRun()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [handleRun])
 
   return (
     <div className="min-h-screen bg-gray-950 text-gray-100">
@@ -59,11 +72,28 @@ function App() {
           <SharedInputs
             systemPrompt={state.systemPrompt}
             userMessage={state.userMessage}
+            temperature={state.temperature}
             onSystemPromptChange={v => dispatch({ type: 'SET_SYSTEM_PROMPT', value: v })}
             onUserMessageChange={v => dispatch({ type: 'SET_USER_MESSAGE', value: v })}
+            onTemperatureChange={v => dispatch({ type: 'SET_TEMPERATURE', value: v })}
           />
 
-          <RunButton onClick={handleRun} disabled={state.isRunning || !canRun} />
+          <div className="flex items-center gap-2">
+            <div className="flex-1">
+              <RunButton onClick={handleRun} disabled={state.isRunning || !canRun} />
+            </div>
+            <button
+              type="button"
+              onClick={() => dispatch({ type: 'CLEAR_INPUTS' })}
+              disabled={state.isRunning}
+              className="flex items-center gap-1.5 rounded-md border border-gray-700 px-4 py-2.5 text-sm font-semibold text-gray-300 hover:bg-gray-800 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-gray-950 transition-colors"
+              aria-label="Clear input fields"
+              title="Clear input fields"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Clear
+            </button>
+          </div>
 
           <PanelGrid
             panels={state.panels}
