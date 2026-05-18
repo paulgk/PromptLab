@@ -9,12 +9,12 @@ See: .planning/PROJECT.md (updated 2026-05-12)
 
 ## Current Phase
 
-Phase: 6 of 7 (Polish + Table Stakes) — Complete
-Plan: 1 of 1 (complete)
-Status: Complete — verification passed
-Last activity: 2026-05-18 - Completed Phase 6 (Polish + Table Stakes); all 3 requirements verified (CONF-04, EXEC-02, EXEC-03)
+Phase: 7 of 7 (UX Overhaul) — In progress
+Plan: 1 of N (complete)
+Status: In progress — Plan 07-01 complete
+Last activity: 2026-05-18 - Completed 07-01 (Layout Foundation): HistoryDrawer created, App.tsx restructured, fixed-height wrapper removed, page-level scroll established
 
-Progress: ██████░ 86% (6/7 phases complete)
+Progress: ██████░ 86% (6/7 phases complete; Phase 7 in progress)
 
 ## Phase History
 
@@ -26,6 +26,7 @@ Progress: ██████░ 86% (6/7 phases complete)
 | 4 | History Panel | Complete | 1/1 | 2026-05-13 |
 | 5 | Evaluation + Export | Complete | 2/2 | 2026-05-15 |
 | 6 | Polish + Table Stakes | Complete | 1/1 | 2026-05-18 |
+| 7 | UX Overhaul | In progress | 1/N | — |
 
 ## Performance Metrics
 
@@ -79,6 +80,10 @@ Progress: ██████░ 86% (6/7 phases complete)
 | SET_SCORE re-syncs panelResults only for most-recent run (isLatestRun guard) | panelResults drives live PanelGrid; scoring older runs via history must not overwrite it — only runs changes |
 | exportRuns has no try/catch | Silent failure worse than console error for developer-facing tool; Blob/URL/anchor available in all target browsers |
 | Wave isolation: state primitives in Wave 1 (05-01), UI wiring in Wave 2 (05-02) | Keeps reducer logic out of UI plans; Plan 02 is pure wiring exercise |
+| HistoryDrawer uses div[role=button] for handle (not button) to allow nested Export button | HTML forbids interactive elements inside button; div[role=button] with onKeyDown is the correct pattern |
+| max-h-[50vh] mandatory on HistoryDrawer sliding content div | translate-y-full translates by 100% of element height; auto height resolves to 0px so animation is invisible without explicit max-height |
+| Content div before handle div in HistoryDrawer DOM | fixed bottom-0 pins last DOM child to viewport bottom; handle must be last so it stays pinned; content stacks above |
+| pb-20 on main clears the 44px drawer handle | 80px bottom padding ensures drawer handle never obscures the last content element |
 
 ### Critical Pitfalls (from research + Phase 1 execution)
 
@@ -110,7 +115,7 @@ Progress: ██████░ 86% (6/7 phases complete)
 
 ## Session Continuity
 
-Last agent: gsd-execute-phase (06)
-Last action: 2026-05-18 — Phase 6 complete; 06-01-SUMMARY.md created; STATE.md updated; all 24 requirements delivered
-Next action: Phase 7 (UX Overhaul) — plan and execute
+Last agent: gsd-execute-phase (07-01)
+Last action: 2026-05-18 — 07-01 complete; HistoryDrawer created, App.tsx restructured; 07-01-SUMMARY.md created; STATE.md updated
+Next action: Phase 7 Plan 02 (next UX Overhaul plan)
 Resume file: None
