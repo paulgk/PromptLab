@@ -10,9 +10,9 @@ See: .planning/PROJECT.md (updated 2026-05-12)
 ## Current Phase
 
 Phase: 7 of 7 (UX Overhaul) — In progress
-Plan: 1 of N (complete)
-Status: In progress — Plan 07-01 complete
-Last activity: 2026-05-18 - Completed 07-01 (Layout Foundation): HistoryDrawer created, App.tsx restructured, fixed-height wrapper removed, page-level scroll established
+Plan: 3 of N (complete)
+Status: In progress — Plans 07-01, 07-03 complete
+Last activity: 2026-05-18 - Completed 07-03 (Collapsible System Prompt + Inline Temp): SharedInputs rewritten with sessionStorage-persistent collapse state and compact w-32 inline temperature slider
 
 Progress: ██████░ 86% (6/7 phases complete; Phase 7 in progress)
 
@@ -84,6 +84,8 @@ Progress: ██████░ 86% (6/7 phases complete; Phase 7 in progress)
 | max-h-[50vh] mandatory on HistoryDrawer sliding content div | translate-y-full translates by 100% of element height; auto height resolves to 0px so animation is invisible without explicit max-height |
 | Content div before handle div in HistoryDrawer DOM | fixed bottom-0 pins last DOM child to viewport bottom; handle must be last so it stays pinned; content stacks above |
 | pb-20 on main clears the 44px drawer handle | 80px bottom padding ensures drawer handle never obscures the last content element |
+| sessionStorage for intra-session UI state (not localStorage) | Collapse state lives only in the session; consistent with "no persistence in v1" principle; key 'promptlab.systemPromptOpen' |
+| System prompt collapsed by default (null === 'true' is false) | Engineers see the comparison surface immediately on first load; no special init needed — getItem returns null on first visit |
 
 ### Critical Pitfalls (from research + Phase 1 execution)
 
@@ -115,7 +117,7 @@ Progress: ██████░ 86% (6/7 phases complete; Phase 7 in progress)
 
 ## Session Continuity
 
-Last agent: gsd-execute-phase (07-01)
-Last action: 2026-05-18 — 07-01 complete; HistoryDrawer created, App.tsx restructured; 07-01-SUMMARY.md created; STATE.md updated
-Next action: Phase 7 Plan 02 (next UX Overhaul plan)
+Last agent: gsd-execute-phase (07-03)
+Last action: 2026-05-18 — 07-03 complete; SharedInputs.tsx rewritten; 07-03-SUMMARY.md created; STATE.md updated
+Next action: Phase 7 remaining plans (02, 04, 05, 06...)
 Resume file: None
