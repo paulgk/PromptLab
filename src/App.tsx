@@ -2,7 +2,7 @@ import { useCallback, useEffect } from 'react'
 import { useLabState } from './hooks/useLabState'
 import SharedInputs from './components/SharedInputs'
 import PanelGrid from './components/PanelGrid'
-import ApiKeySection from './components/ApiKeySection'
+import ApiKeyPopover from './components/ApiKeyPopover'
 import RunButton from './components/RunButton'
 import HistoryDrawer from './components/HistoryDrawer'
 import { callProvider } from './lib/api'
@@ -63,17 +63,15 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gray-950 text-gray-100">
-      <header className="border-b border-gray-800 px-6 py-4">
+      <header className="border-b border-gray-800 px-6 py-4 flex items-center justify-between">
         <h1 className="text-xl font-semibold text-white">PromptLab</h1>
-      </header>
-
-      <main className="mx-auto max-w-7xl p-6 pb-20 space-y-4">
-        {/* ApiKeySection temporarily here; Plan 07-04 will move it to the header popover */}
-        <ApiKeySection
+        <ApiKeyPopover
           apiKeys={state.apiKeys}
           onSetKey={(provider, value) => dispatch({ type: 'SET_API_KEY', provider, value })}
         />
+      </header>
 
+      <main className="mx-auto max-w-7xl p-6 pb-20 space-y-4">
         <div className="space-y-2">
           <SharedInputs
             systemPrompt={state.systemPrompt}
