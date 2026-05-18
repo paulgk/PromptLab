@@ -152,10 +152,15 @@ Plans:
 10. The temperature slider is compact and inline with the user message row (not a separate section).
 11. The Run button is visually inline with the user message input row.
 
-**Plans:** 0 plans
+**Plans:** 6 plans
 
 Plans:
-- [ ] TBD (run /gsd:plan-phase 7 to break down)
+- [ ] 07-01-PLAN.md — App layout restructure: free-height panels + collapsible history bottom drawer + inline Run row
+- [ ] 07-02-PLAN.md — Panel header overhaul: provider color badge + token/latency chips + copy button; remove max-h-64 cap
+- [ ] 07-03-PLAN.md — SharedInputs: collapsible session-persistent system prompt + compact inline temperature slider
+- [ ] 07-04-PLAN.md — API keys header popover (native popover) replacing the main-layout key fields
+- [ ] 07-05-PLAN.md — Diff/highlight mode: word-set exclusion + PanelGrid toggle + Panel highlighting
+- [ ] 07-06-PLAN.md — Focused full-width panel overlay with Escape / outside-click dismissal
 
 ---
 
@@ -207,4 +212,4 @@ Plans:
 ---
 
 *Roadmap created: 2026-05-12*
-*Last updated: 2026-05-18 — Phase 6 complete (Polish + Table Stakes: CONF-04, EXEC-02, EXEC-03 delivered)*
+*Last updated: 2026-05-18 — Phase 7 planned (UX Overhaul: 6 plans across 4 waves)*
