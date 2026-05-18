@@ -10,9 +10,9 @@ See: .planning/PROJECT.md (updated 2026-05-12)
 ## Current Phase
 
 Phase: 7 of 7 (UX Overhaul) — In progress
-Plan: 4 of N (complete)
-Status: In progress — Plans 07-01, 07-02, 07-03, 07-04 complete
-Last activity: 2026-05-18 - Completed 07-04 (API Keys Header Popover): ApiKeyPopover component created, vite-env.d.ts augmented for popover JSX types, App.tsx header rebuilt as flex justify-between with popover button
+Plan: 5 of N (complete)
+Status: In progress — Plans 07-01, 07-02, 07-03, 07-04, 07-05 complete
+Last activity: 2026-05-18 - Completed 07-05 (Diff/Highlight Mode): computeUniqueWords in computeDiff.ts, Panel yellow highlights, PanelGrid GitCompare toggle
 
 Progress: ██████░ 86% (6/7 phases complete; Phase 7 in progress)
 
@@ -91,6 +91,8 @@ Progress: ██████░ 86% (6/7 phases complete; Phase 7 in progress)
 | Panel chips + copy button conditional on result?.status === 'success' | No empty placeholder space during loading or error states; header stays compact |
 | Native popover API (popover=auto + popovertarget) for API key overlay | Zero JS, browser top-layer rendering avoids z-index wars with HistoryDrawer; light-dismiss built-in |
 | vite-env.d.ts requires import 'react' for declare module augmentation | Without the import the file is ambient and declare module creates a new module instead of merging |
+| Diff mode uses pure Set word-exclusion (no npm diff package) | \b\w+\b tokens, case-insensitive; punctuation excluded as noise; zero dependencies, pure TS |
+| diffMode reset on useEffect([isRunning]) leading edge, not run completion | Correct moment to clear prior diff state is when a new run starts, not when it ends |
 
 ### Critical Pitfalls (from research + Phase 1 execution)
 
@@ -122,7 +124,7 @@ Progress: ██████░ 86% (6/7 phases complete; Phase 7 in progress)
 
 ## Session Continuity
 
-Last agent: gsd-execute-phase (07-04)
-Last action: 2026-05-18 — 07-04 complete; ApiKeyPopover created, vite-env.d.ts augmented, App.tsx header updated; 07-04-SUMMARY.md created; STATE.md updated
-Next action: Phase 7 remaining plans (05, 06...)
+Last agent: gsd-execute-phase (07-05)
+Last action: 2026-05-18 — 07-05 complete; computeDiff.ts created, Panel.tsx highlights added, PanelGrid diff toggle added; 07-05-SUMMARY.md created; STATE.md updated
+Next action: Phase 7 remaining plans (06...)
 Resume file: None
