@@ -25,7 +25,7 @@ export default function ApiKeyPopover({ apiKeys, onSetKey }: Props) {
       <div
         id={POPOVER_ID}
         popover="auto"
-        className="m-0 mt-2 w-80 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 text-gray-900 dark:text-gray-100 shadow-xl"
+        className="m-0 mt-2 w-[min(320px,calc(100vw-2rem))] rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 text-gray-900 dark:text-gray-100 shadow-xl"
       >
         <ApiKeySection apiKeys={apiKeys} onSetKey={onSetKey} />
       </div>

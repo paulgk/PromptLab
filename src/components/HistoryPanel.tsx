@@ -9,8 +9,8 @@ interface HistoryPanelProps {
 export default function HistoryPanel({ runs, onSetNotes }: HistoryPanelProps) {
   if (runs.length === 0) {
     return (
-      <p className="text-xs text-gray-600 text-center py-4">
-        No runs yet. Hit Run to start comparing.
+      <p className="text-xs text-gray-600 dark:text-gray-400 text-center py-4">
+        No runs yet. Press Run to start your first evaluation.
       </p>
     )
   }

@@ -10,11 +10,13 @@ interface FieldProps {
 
 function ApiKeyField({ label, value, onChange }: FieldProps) {
   const [visible, setVisible] = useState(false)
+  const id = `api-key-${label.toLowerCase()}`
   return (
     <div className="space-y-1">
-      <label className="block text-xs font-medium text-gray-500 dark:text-gray-400">{label}</label>
+      <label htmlFor={id} className="block text-xs font-medium text-gray-500 dark:text-gray-400">{label}</label>
       <div className="relative">
         <input
+          id={id}
           type={visible ? 'text' : 'password'}
           value={value}
           onChange={e => onChange(e.target.value)}
@@ -26,7 +28,7 @@ function ApiKeyField({ label, value, onChange }: FieldProps) {
         <button
           type="button"
           onClick={() => setVisible(v => !v)}
-          className="absolute inset-y-0 right-0 px-3 text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+          className="absolute inset-y-0 right-0 px-3 text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:ring-inset rounded-r-md"
           aria-label={visible ? 'Hide key' : 'Show key'}
         >
           {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

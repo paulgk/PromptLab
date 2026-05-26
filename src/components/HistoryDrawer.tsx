@@ -35,20 +35,13 @@ export default function HistoryDrawer({ runs, onSetNotes, onExport }: Props) {
         </div>
       </div>
 
-      <div
-        role="button"
-        tabIndex={0}
+      <button
+        type="button"
         onClick={() => setOpen(o => !o)}
-        onKeyDown={e => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault()
-            setOpen(o => !o)
-          }
-        }}
         aria-expanded={open}
         aria-controls="history-drawer-content"
-        className="w-full border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-6 py-3 flex items-center justify-between cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors select-none"
-        aria-label="Toggle history drawer"
+        className="w-full border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-4 sm:px-6 py-3 flex items-center justify-between cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors select-none focus:outline-none focus:ring-inset focus:ring-1 focus:ring-blue-500"
+        aria-label={open ? 'Close History' : 'Open History'}
       >
         <div className="flex items-center gap-2">
           <ChevronUp
@@ -61,14 +54,14 @@ export default function HistoryDrawer({ runs, onSetNotes, onExport }: Props) {
           type="button"
           onClick={e => { e.stopPropagation(); onExport() }}
           disabled={runs.length === 0}
-          className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors focus:outline-none focus:ring-1 focus:ring-blue-500 rounded"
           aria-label="Export session as JSON"
           title="Export session as JSON"
         >
           <Download className="h-3.5 w-3.5" />
           Export
         </button>
-      </div>
+      </button>
     </aside>
   )
 }

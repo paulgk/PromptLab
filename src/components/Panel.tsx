@@ -21,8 +21,8 @@ function errorLabel(errorType: PanelResult['errorType']): string {
   switch (errorType) {
     case 'auth': return 'Authentication failed'
     case 'rateLimit': return 'Rate limit exceeded'
-    case 'network': return 'Network error'
-    case 'generic': return 'API error'
+    case 'network': return 'Connection failed'
+    case 'generic': return 'Request failed'
     default: return 'Error'
   }
 }
@@ -61,15 +61,15 @@ export default function Panel({ panel, canRemove, result, isLoading, onRemove, o
     if (isLoading) {
       return (
         <div className="h-32 rounded border border-gray-200 dark:border-gray-700/50 bg-gray-50 dark:bg-gray-800/50 flex items-center justify-center gap-2">
-          <Loader2 className="h-4 w-4 animate-spin text-blue-500" />
-          <span className="text-xs text-gray-500 dark:text-gray-400">Running...</span>
+          <Loader2 className="h-4 w-4 motion-safe:animate-spin text-blue-500 motion-reduce:opacity-50" />
+          <span className="text-xs text-gray-500 dark:text-gray-400">Waiting for response…</span>
         </div>
       )
     }
     if (!result) {
       return (
         <div className="h-32 rounded border border-gray-200 dark:border-gray-700/50 bg-gray-50 dark:bg-gray-800/50 flex items-center justify-center">
-          <span className="text-xs text-gray-400 dark:text-gray-600">Response appears here after Run</span>
+          <span className="text-xs text-gray-400 dark:text-gray-600">Run the evaluation to see this panel's response</span>
         </div>
       )
     }
@@ -96,7 +96,7 @@ export default function Panel({ panel, canRemove, result, isLoading, onRemove, o
           </p>
         </div>
         <div className="flex items-center gap-1">
-          <span className="text-[10px] text-gray-400 dark:text-gray-500 mr-1">Score:</span>
+          <span className="text-[10px] text-gray-400 dark:text-gray-500 mr-1">Rate:</span>
           {SCORES.map(s => {
             const selected = result.score === s
             return (
@@ -104,7 +104,7 @@ export default function Panel({ panel, canRemove, result, isLoading, onRemove, o
                 key={s}
                 type="button"
                 onClick={() => onSetScore(selected ? null : s)}
-                className={`text-xs w-6 h-6 rounded transition-colors ${
+                className={`text-xs w-8 h-8 rounded transition-colors focus:outline-none focus:ring-1 focus:ring-blue-500 focus:ring-offset-1 focus:ring-offset-white dark:focus:ring-offset-gray-900 ${
                   selected
                     ? 'bg-blue-600 text-white'
                     : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700'
@@ -123,33 +123,44 @@ export default function Panel({ panel, canRemove, result, isLoading, onRemove, o
 
   return (
     <div className="rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4 space-y-3">
-      <div className="flex items-center gap-2 flex-wrap">
-        {/* Provider badge */}
-        <span className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium ${PROVIDER_BADGE[panel.provider].className}`}>
-          {PROVIDER_BADGE[panel.provider].label}
-        </span>
+      <div className="space-y-1.5">
+        {/* Row 1: badge + model selector + remove */}
+        <div className="flex items-center gap-2">
+          <span className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium ${PROVIDER_BADGE[panel.provider].className}`}>
+            {PROVIDER_BADGE[panel.provider].label}
+          </span>
+          <select
+            value={panel.modelId}
+            onChange={e => onChangeModel(e.target.value as ModelId)}
+            aria-label="Model"
+            className="flex-1 min-w-0 rounded-md bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 text-sm px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          >
+            {MODEL_IDS.map(id => (
+              <option key={id} value={id}>{MODEL_CONFIGS[id].label}</option>
+            ))}
+          </select>
+          {canRemove && (
+            <button
+              type="button"
+              onClick={onRemove}
+              className="p-1 rounded text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors shrink-0 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:ring-offset-1 focus:ring-offset-white dark:focus:ring-offset-gray-900"
+              aria-label="Remove panel"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
 
-        {/* Model selector */}
-        <select
-          value={panel.modelId}
-          onChange={e => onChangeModel(e.target.value as ModelId)}
-          className="flex-1 min-w-0 rounded-md bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 text-sm px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-blue-500"
-        >
-          {MODEL_IDS.map(id => (
-            <option key={id} value={id}>{MODEL_CONFIGS[id].label}</option>
-          ))}
-        </select>
-
-        {/* Chips + copy button — only when success result */}
+        {/* Row 2: stat chips + copy + expand — only when success */}
         {result?.status === 'success' && (
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1.5">
             <span className="rounded bg-gray-100 dark:bg-gray-800 px-2 py-0.5 text-[10px] text-gray-600 dark:text-gray-300">{result.latencyMs} ms</span>
             <span className="rounded bg-gray-100 dark:bg-gray-800 px-2 py-0.5 text-[10px] text-gray-600 dark:text-gray-300">in {result.inputTokens}</span>
             <span className="rounded bg-gray-100 dark:bg-gray-800 px-2 py-0.5 text-[10px] text-gray-600 dark:text-gray-300">out {result.outputTokens}</span>
             <button
               type="button"
               onClick={handleCopy}
-              className="p-1 rounded text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700/50 transition-colors"
+              className="p-1 rounded text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700/50 transition-colors focus:outline-none focus:ring-1 focus:ring-blue-500 focus:ring-offset-1 focus:ring-offset-white dark:focus:ring-offset-gray-900"
               aria-label="Copy response"
               title="Copy response"
             >
@@ -159,7 +170,7 @@ export default function Panel({ panel, canRemove, result, isLoading, onRemove, o
               <button
                 type="button"
                 onClick={onExpand}
-                className="p-1 rounded text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700/50 transition-colors"
+                className="p-1 rounded text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700/50 transition-colors focus:outline-none focus:ring-1 focus:ring-blue-500 focus:ring-offset-1 focus:ring-offset-white dark:focus:ring-offset-gray-900"
                 aria-label="Expand panel"
                 title="Expand panel"
               >
@@ -167,18 +178,6 @@ export default function Panel({ panel, canRemove, result, isLoading, onRemove, o
               </button>
             )}
           </div>
-        )}
-
-        {/* Remove button */}
-        {canRemove && (
-          <button
-            type="button"
-            onClick={onRemove}
-            className="ml-auto p-1 rounded text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors shrink-0"
-            aria-label="Remove panel"
-          >
-            <X className="h-4 w-4" />
-          </button>
         )}
       </div>
       {renderBody()}

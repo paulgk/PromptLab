@@ -85,9 +85,12 @@ function App() {
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [handleRun])
 
+  const runStatusMessage = state.isRunning ? 'Running comparison…' : state.runs.length > 0 && !state.isRunning ? 'Results ready.' : ''
+
   return (
     <div className="min-h-screen bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
-      <header className="border-b border-gray-200 dark:border-gray-800 px-6 py-4 flex items-center justify-between">
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">{runStatusMessage}</div>
+      <header className="border-b border-gray-200 dark:border-gray-800 px-4 sm:px-6 py-4 flex items-center justify-between">
         <h1 className="text-xl font-semibold text-gray-900 dark:text-white">PromptLab</h1>
         <div className="flex items-center gap-2">
           <button
@@ -106,7 +109,7 @@ function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl p-6 pb-20 space-y-4">
+      <main className="mx-auto max-w-7xl p-4 pb-24 sm:p-6 sm:pb-20 space-y-4">
         <div className="space-y-2">
           <SharedInputs
             systemPrompt={state.systemPrompt}
@@ -132,8 +135,8 @@ function App() {
               onClick={() => dispatch({ type: 'CLEAR_INPUTS' })}
               disabled={state.isRunning}
               className="flex items-center gap-1.5 rounded-md border border-gray-200 dark:border-gray-700 px-4 py-2.5 text-sm font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-gray-400 dark:focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-950 transition-colors"
-              aria-label="Clear input fields"
-              title="Clear input fields"
+              aria-label="Clear inputs"
+              title="Clear inputs"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Clear

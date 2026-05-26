@@ -60,7 +60,7 @@ export default function HistoryItem({ run, onSetNotes }: HistoryItemProps) {
                 {run.systemPrompt}
               </p>
             ) : (
-              <p className="text-xs text-gray-400 dark:text-gray-600 italic">none</p>
+              <p className="text-xs text-gray-400 dark:text-gray-600 italic">No system prompt</p>
             )}
           </div>
 
@@ -102,7 +102,7 @@ export default function HistoryItem({ run, onSetNotes }: HistoryItemProps) {
             <textarea
               value={run.notes}
               onChange={e => onSetNotes(e.target.value)}
-              placeholder="Add notes for this run..."
+              placeholder="Notes for this run…"
               className="w-full text-xs text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded p-1.5 resize-y mt-1 focus:outline-none focus:ring-1 focus:ring-blue-500"
               rows={2}
             />

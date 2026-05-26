@@ -40,28 +40,28 @@ export default function TipsBar({ missingKeys, missingMessage, hasRuns }: Props)
     {
       id: 'api-keys',
       icon: <KeyRound className="h-3.5 w-3.5 shrink-0" />,
-      text: 'Add your API key — click "API Keys" in the top-right corner',
+      text: 'Add your API key: click "API Keys" in the top-right corner.',
       show: missingKeys,
       conditional: true,
     },
     {
       id: 'user-message',
       icon: <MessageSquare className="h-3.5 w-3.5 shrink-0" />,
-      text: 'Enter a user message above to enable the Run button',
+      text: 'Enter a prompt in the User Message field to enable Run.',
       show: missingMessage,
       conditional: true,
     },
     {
       id: 'history',
       icon: <History className="h-3.5 w-3.5 shrink-0" />,
-      text: 'Your runs are saved — open the History bar at the bottom of the page',
+      text: 'Your runs are saved. Open History at the bottom of the page to review them.',
       show: hasRuns && !dismissed.has('history'),
       conditional: false,
     },
     {
       id: 'shortcut',
       icon: <Keyboard className="h-3.5 w-3.5 shrink-0" />,
-      text: 'Press ⌘ Enter (or Ctrl Enter) to run without reaching for the button',
+      text: 'Press ⌘ Enter (or Ctrl Enter) to run without using the mouse.',
       show: !dismissed.has('shortcut'),
       conditional: false,
     },
@@ -87,7 +87,7 @@ export default function TipsBar({ missingKeys, missingMessage, hasRuns }: Props)
             <button
               type="button"
               onClick={() => dismiss(tip.id)}
-              className="ml-1 opacity-50 hover:opacity-100 transition-opacity"
+              className="ml-1 opacity-50 hover:opacity-100 transition-opacity focus:outline-none focus:ring-1 focus:ring-blue-500 rounded"
               aria-label="Dismiss tip"
             >
               <X className="h-3 w-3" />

@@ -22,7 +22,7 @@ export function getProvider(modelId: ModelId): Provider {
 }
 
 export const PROVIDER_BADGE: Record<Provider, { label: string; className: string }> = {
-  anthropic: { label: 'Anthropic', className: 'bg-purple-500/20 text-purple-300 border border-purple-500/40' },
-  openai:    { label: 'OpenAI',    className: 'bg-green-500/20 text-green-300 border border-green-500/40' },
-  google:    { label: 'Google',    className: 'bg-blue-500/20 text-blue-300 border border-blue-500/40' },
+  anthropic: { label: 'Anthropic', className: 'bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-300/60 dark:border-purple-500/40' },
+  openai:    { label: 'OpenAI',    className: 'bg-green-100 dark:bg-green-500/20 text-green-700 dark:text-green-300 border border-green-300/60 dark:border-green-500/40' },
+  google:    { label: 'Google',    className: 'bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-300/60 dark:border-blue-500/40' },
 }
